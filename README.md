@@ -6,7 +6,7 @@
 
 ## Le projet
 
-Aujourd'hui, trouver un artisan fiable près de chez soi passe surtout par le bouche-à-oreille : pas de suivi, pas d'historique, peu de visibilité pour les prestataires. AllôPro propose un cadre simple et traçable pour les deux côtés du service : un client publie son besoin, un prestataire l'accepte, la mission suit des statuts clairs (En attente, Acceptée, En cours, Terminée) et se conclut par un avis vérifié.
+Aujourd'hui, trouver un technicien/artisan fiable près de chez soi passe surtout par le bouche-à-oreille : pas de suivi, pas d'historique, peu de visibilité pour les prestataires. AllôPro propose un cadre simple et traçable pour les deux côtés du service : un client publie son besoin, un prestataire l'accepte, la mission suit des statuts clairs (En attente, Acceptée, En cours, Terminée) et se conclut par un avis vérifié.
 
 Le périmètre pilote couvre quatre métiers : plomberie, électricité, climatisation et réparation d'appareils.
 
@@ -69,4 +69,5 @@ Les photos du site sont des images d'illustration issues de banques d'images lib
 ## Auteur
 
 Souleymane Ba · https://github.com/somonedev
+
 Projet réalisé dans le cadre de la formation Full Stack de Xarala.
