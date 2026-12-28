@@ -80,14 +80,14 @@ export default function Hero() {
 
           <motion.div variants={item} className="mt-7 sm:mt-9 flex flex-wrap gap-4">
             <Link
-              href="#"
+              href="/inscription?profil=client"
               className="group inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-accent px-5 py-3.5 text-[15px] font-bold text-navy shadow-lg shadow-accent/20 transition hover:brightness-110 max-[360px]:text-sm sm:w-auto sm:px-7 sm:text-base"
             >
               Trouver un professionnel
               <ArrowRight className="h-5 w-5 shrink-0 transition group-hover:translate-x-1" />
             </Link>
             <Link
-              href="#"
+              href="/inscription?profil=prestataire"
               className="inline-flex w-full items-center justify-center whitespace-nowrap rounded-full border border-white/25 px-5 py-3.5 text-[15px] font-semibold text-white transition hover:bg-white/10 max-[360px]:text-sm sm:w-auto sm:px-7 sm:text-base"
             >
               Je suis prestataire

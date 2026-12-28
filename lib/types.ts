@@ -75,7 +75,7 @@ export interface Signalement {
   creeLe: string;
 }
 
-export const STATUT_SUIVANT: Record<StatutDemande, StatutDemande | null> = {
+export const STATUT_SUIVANT: Record<StatutDemande, Exclude<StatutDemande, "en_attente"> | null> = {
   en_attente: "acceptee",
   acceptee: "en_cours",
   en_cours: "terminee",
@@ -104,3 +104,47 @@ export const LIBELLES_METIER: Record<Metier, string> = {
   climatisation: "Climatisation",
   reparation: "Réparation d'appareils",
 };
+
+export const LIBELLES_ROLE: Record<Role, string> = {
+  client: "Client",
+  prestataire: "Prestataire",
+  admin: "Administrateur",
+};
+
+export const METIERS = Object.keys(LIBELLES_METIER) as Metier[];
+
+// Ce que le formulaire d'inscription envoie à l'API. Le mot de passe voyage jusqu'à
+// l'API, mais il n'est jamais stocké côté front-end.
+export type DonneesInscription =
+  | {
+      role: "client";
+      nom: string;
+      email: string;
+      telephone: string;
+      quartier: string;
+      motDePasse: string;
+      typeClient: TypeClient;
+      nomStructure?: string;
+    }
+  | {
+      role: "prestataire";
+      nom: string;
+      email: string;
+      telephone: string;
+      quartier: string;
+      motDePasse: string;
+      metiers: Metier[];
+      description?: string;
+    };
+    
+
+export type PrestataireComplet = Extract<Utilisateur, { role: "prestataire" }>;
+
+export interface Statistiques {
+  clients: number;
+  prestataires: number;
+  demandes: Record<StatutDemande, number>;
+  avis: { nombre: number; moyenne: number | null };
+  signalementsOuverts: number;
+  profilsAVerifier: number;
+}

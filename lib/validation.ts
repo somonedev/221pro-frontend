@@ -1,3 +1,4 @@
+import { ontInteragi } from "./regles";
 import { STATUT_SUIVANT } from "./types";
 import type { Avis, Demande, Signalement, Utilisateur } from "./types";
 
@@ -147,16 +148,24 @@ export function verifierDonnees({
     }
   }
 
-  // Signalements
+    // Signalements
   for (const s of signalements) {
     const prefixe = `Signalement ${s.id}`;
     if (s.auteurId === s.utilisateurViseId) {
       erreurs.push(`${prefixe} : un utilisateur ne peut pas se signaler lui-même.`);
     }
-    if (!utilisateurParId.has(s.auteurId) || !utilisateurParId.has(s.utilisateurViseId)) {
+    const auteur = utilisateurParId.get(s.auteurId);
+    const cible = utilisateurParId.get(s.utilisateurViseId);
+    if (!auteur || !cible) {
       erreurs.push(`${prefixe} : auteur ou utilisateur visé inconnu.`);
+    } else {
+      if (auteur.role === "admin" || cible.role === "admin") {
+        erreurs.push(`${prefixe} : un administrateur ne peut ni signaler ni être signalé.`);
+      }
+      if (!ontInteragi(auteur.id, cible.id, demandes)) {
+        erreurs.push(`${prefixe} : l'auteur et la personne visée doivent avoir une mission en commun.`);
+      }
     }
   }
-
   return erreurs;
 }

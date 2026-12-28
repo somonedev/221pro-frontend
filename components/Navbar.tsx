@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Menu, PhoneCall, X } from "lucide-react";
+import { useAuth } from "@/components/AuthProvider";
 
 const links = [
   { href: "#comment-ca-marche", label: "Comment ça marche" },
@@ -15,6 +16,9 @@ const links = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+
+  const { utilisateur, pret, deconnecter } = useAuth();
+  const connecte = pret && utilisateur !== null;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 16);
@@ -30,7 +34,7 @@ export default function Navbar() {
           : "bg-transparent"
       }`}
     >
-      <nav className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-6">
+      <nav className="mx-auto flex h-18 max-w-7xl items-center justify-between px-6">
         <Link
           href="/"
           className="flex items-center gap-2.5 text-xl font-extrabold text-white"
@@ -57,18 +61,37 @@ export default function Navbar() {
         </ul>
 
         <div className="hidden items-center gap-4 md:flex">
-          <Link
-            href="#"
-            className="text-sm font-semibold text-white/80 transition hover:text-white"
-          >
-            Se connecter
-          </Link>
-          <Link
-            href="#"
-            className="rounded-full bg-accent px-5 py-2.5 text-sm font-bold text-navy transition hover:brightness-110"
-          >
-            Rejoindre
-          </Link>
+          {connecte ? (
+            <>
+              <button
+                onClick={deconnecter}
+                className="text-sm font-semibold text-white/80 transition hover:text-white"
+              >
+                Déconnexion
+              </button>
+              <Link
+                href="/espace"
+                className="rounded-full bg-accent px-5 py-2.5 text-sm font-bold text-navy transition hover:brightness-110"
+              >
+                Mon espace
+              </Link>
+            </>
+          ) : (
+            <>
+             <Link
+                href="/connexion"
+                className="text-sm font-semibold text-white/80 transition hover:text-white"
+              >
+                Se connecter
+              </Link>
+              <Link
+                href="/inscription"
+                className="rounded-full bg-accent px-5 py-2.5 text-sm font-bold text-navy transition hover:brightness-110"
+              >
+                Rejoindre
+              </Link>
+            </>
+         )}
         </div>
 
         <button
@@ -101,12 +124,32 @@ export default function Navbar() {
                 </li>
               ))}
               <li className="pt-2">
-                <Link
-                  href="#"
-                  className="block rounded-full bg-accent py-3 text-center font-bold text-navy"
-                >
-                  Rejoindre
-                </Link>
+                {connecte ? (
+                  <Link
+                    href="/espace"
+                    onClick={() => setOpen(false)}
+                    className="block rounded-full bg-accent py-3 text-center font-bold text-navy"
+                  >
+                    Mon espace
+                  </Link>
+                ) : (
+                  <div className="flex flex-col gap-2">
+                    <Link
+                      href="/connexion"
+                      onClick={() => setOpen(false)}
+                      className="block rounded-full border border-white/25 py-3 text-center font-semibold text-white"
+                    >
+                      Se connecter
+                    </Link>
+                    <Link
+                      href="/inscription"
+                      onClick={() => setOpen(false)}
+                      className="block rounded-full bg-accent py-3 text-center font-bold text-navy"
+                    >
+                      Rejoindre
+                    </Link>
+                  </div>
+                )}
               </li>
             </ul>
           </motion.div>
