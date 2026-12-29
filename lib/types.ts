@@ -23,6 +23,7 @@ export interface Prestataire extends ProfilBase {
   metiers: Metier[];
   description?: string;
   profilVerifie: boolean;
+  disponible?: boolean; // absent = disponible
 }
 
 export interface Admin extends ProfilBase {

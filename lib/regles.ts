@@ -34,6 +34,9 @@ export function verifierTransition(
   }
   if (acteur.role === "prestataire") {
     if (prochain === "acceptee") {
+      if (acteur.disponible === false) {
+        return { erreur: "Vous êtes indisponible : repassez disponible pour accepter une demande." };
+      }
       if (!acteur.metiers.includes(demande.metier)) {
         return { erreur: "Cette demande ne correspond pas à vos métiers." };
       }

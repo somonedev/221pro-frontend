@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { BadgeCheck, Info } from "lucide-react";
+import { BadgeCheck, Info, Moon } from "lucide-react";
+import Disponibilite from "@/components/espace/Disponibilite";
 import { BoutonPhoto } from "@/components/profil/PhotoProfil";
 import DemandeCarte from "@/components/espace/DemandeCarte";
 import RechercheDemandes from "@/components/espace/recherche/RechercheDemandes";
@@ -62,7 +63,7 @@ export default function TableauPrestataire({ moi }: { moi: MoiPrestataire }) {
     donnees?.missions.filter((m) => m.statut === statut).length ?? 0;
 
   const statistiques = [
-    { libelle: "Demandes disponibles", valeur: donnees?.disponibles.length },
+    { libelle: "Demandes disponibles", valeur: moi.disponible === false ? donnees && 0 : donnees?.disponibles.length },
     { libelle: "À démarrer", valeur: donnees && compte("acceptee") },
     { libelle: "En cours", valeur: donnees && compte("en_cours") },
     { libelle: "Terminées", valeur: donnees && compte("terminee") },
@@ -88,6 +89,8 @@ export default function TableauPrestataire({ moi }: { moi: MoiPrestataire }) {
         )}
       </p>
 
+      <Disponibilite moi={moi} />
+
       {!moi.profilVerifie && (
         <div className="mt-6 flex gap-3 rounded-2xl border border-accent/40 bg-accent/10 p-4 text-sm text-amber-800">
           <Info className="mt-0.5 h-5 w-5 shrink-0" />
@@ -110,7 +113,15 @@ export default function TableauPrestataire({ moi }: { moi: MoiPrestataire }) {
 
       <section className="mt-10">
         <h2 className="mb-4 text-xl font-extrabold">Demandes disponibles dans vos métiers</h2>
-        {donnees === null ? (
+        {moi.disponible === false ? (
+          <div className="rounded-3xl border border-dashed border-line bg-white p-8 text-center">
+            <Moon className="mx-auto h-8 w-8 text-ocean" />
+            <p className="mt-3 font-bold">Les nouvelles demandes sont en pause</p>
+            <p className="mt-1 text-sm text-muted">
+              Les clients ne vous voient pas dans leurs recherches. Vos missions en cours restent accessibles.
+            </p>
+          </div>
+        ) : donnees === null ? (
           <p className="text-muted">Chargement des demandes…</p>
         ) : (
           <RechercheDemandes

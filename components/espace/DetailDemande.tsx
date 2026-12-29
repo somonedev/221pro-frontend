@@ -124,7 +124,9 @@ export default function DetailDemande({ id }: { id: string }) {
         : demande.statut === "acceptee"
           ? "Le prestataire va démarrer l'intervention."
           : "L'intervention est en cours. Le client validera la fin une fois le travail terminé.";
-    if (moi.role === "prestataire") {
+    if (moi.role === "prestataire" && moi.disponible === false && demande.statut === "en_attente") {
+      attente = "Vous êtes indisponible. Repassez disponible depuis votre tableau de bord pour accepter cette demande.";
+    } else if (moi.role === "prestataire") {
       attente =
         demande.statut === "en_cours"
           ? "L'intervention est en cours. Le client validera la fin une fois le travail terminé."

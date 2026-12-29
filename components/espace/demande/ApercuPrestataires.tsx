@@ -14,7 +14,7 @@ export default function ApercuPrestataires({ metier, quartier }: { metier: Metie
 
   useEffect(() => {
     let annule = false;
-    void getPrestataires({ metier }).then((prestataires) => {
+    void getPrestataires({ metier, disponiblesSeulement: true }).then((prestataires) => {
       if (!annule) setListe({ metier, prestataires });
     });
     return () => {
@@ -53,7 +53,9 @@ export default function ApercuPrestataires({ metier, quartier }: { metier: Metie
             </ul>
             <p className="min-w-40 flex-1">
               <span className="block font-extrabold">
-                {tries.length} professionnel{tries.length > 1 ? "s" : ""} pour ce métier
+                {tries.length === 0
+                  ? "Aucun professionnel disponible pour le moment"
+                  : `${tries.length} professionnel${tries.length > 1 ? "s disponibles" : " disponible"}`}
               </span>
               <span className="block text-sm text-white/85">
                 {proches > 0 ? `dont ${proches} à ${quartier}` : "Décrivez votre besoin pour les solliciter."}

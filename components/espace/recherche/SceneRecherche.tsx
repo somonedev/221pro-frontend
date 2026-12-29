@@ -22,6 +22,17 @@ export default function SceneRecherche({ demande }: { demande: Demande }) {
   const [nombreVisible, setNombreVisible] = useState(0);
   const [essai, setEssai] = useState(0); // « Relancer » : on rejoue l'animation
 
+  const [version, setVersion] = useState(0);
+
+  // Un prestataire change sa disponibilité dans un autre onglet : la liste suit.
+  useEffect(() => {
+    function surChangement(evenement: StorageEvent) {
+      if (evenement.key?.endsWith(".utilisateurs")) setVersion((v) => v + 1);
+    }
+    window.addEventListener("storage", surChangement);
+    return () => window.removeEventListener("storage", surChangement);
+  }, []);
+
   const { metier, quartier, prestataireId } = demande;
   const accepte = prestataireId !== null;
   const centre = positionQuartier(quartier);
@@ -37,7 +48,11 @@ export default function SceneRecherche({ demande }: { demande: Demande }) {
   useEffect(() => {
     let annule = false;
     async function chercher() {
-      const prestataires = await getPrestataires({ metier });
+      const prestataires = await getPrestataires({
+        metier,
+        disponiblesSeulement: true,
+        toujoursInclure: prestataireId,
+      });
       const avecNotes = await Promise.all(
         prestataires.map(async (prestataire) => ({
           prestataire,
@@ -50,7 +65,7 @@ export default function SceneRecherche({ demande }: { demande: Demande }) {
     return () => {
       annule = true;
     };
-  }, [metier, quartier]);
+  }, [metier, quartier, prestataireId, version]);
 
   // Les profils « arrivent » un par un après le balayage.
   const total = tous?.length ?? 0;
@@ -89,7 +104,7 @@ export default function SceneRecherche({ demande }: { demande: Demande }) {
         ? `Recherche autour de ${quartier}…`
         : "Des professionnels apparaissent…"
       : total === 0
-        ? "Aucun prestataire pour ce métier pour le moment"
+        ? "Aucun prestataire disponible pour le moment"
         : "En attente d'une acceptation";
 
   return (

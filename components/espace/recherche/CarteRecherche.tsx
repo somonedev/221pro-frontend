@@ -144,11 +144,16 @@ export default function CarteRecherche({ centre, points, balayage, choisiId, onC
   }, [prete, points, choisiId, lat, lon]);
 
   return (
-    <div
-      ref={conteneur}
-      role="region"
-      aria-label="Carte de la recherche"
-      className="isolate h-80 w-full bg-mist sm:h-[28rem]"
-    />
+    <div className="carte-allopro relative isolate">
+      <div
+        ref={conteneur}
+        role="region"
+        aria-label="Carte de la recherche"
+        className="h-80 w-full bg-mist sm:h-[28rem]"
+      />
+      <p className="pointer-events-none absolute right-3 top-3 z-[1000] inline-flex items-center gap-2 rounded-full bg-navy/90 px-3 py-1.5 text-xs font-bold text-white shadow-lg">
+        <span className="h-2 w-2 rounded-full bg-accent" /> AllôPro · Dakar
+      </p>
+    </div>
   );
 }

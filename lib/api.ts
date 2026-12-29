@@ -113,6 +113,7 @@ function versProfilPublic(u: Utilisateur): ProfilPublic {
         metiers: u.metiers,
         description: u.description,
         profilVerifie: u.profilVerifie,
+        disponible: u.disponible,
       };
     case "admin":
       return { ...base, role: "admin" };
@@ -132,7 +133,12 @@ export async function getProfilPublic(id: string): Promise<ProfilPublic | null> 
 }
 
 export async function getPrestataires(
-  filtres: { metier?: Metier; verifiesSeulement?: boolean } = {},
+  filtres: {
+    metier?: Metier;
+    verifiesSeulement?: boolean;
+    disponiblesSeulement?: boolean;
+    toujoursInclure?: string | null; // le prestataire déjà choisi pour une demande
+  } = {},
 ): Promise<Prestataire[]> {
   await attendre();
   const resultat: Prestataire[] = [];
@@ -142,9 +148,27 @@ export async function getPrestataires(
     if (profil.role !== "prestataire") continue;
     if (filtres.metier && !profil.metiers.includes(filtres.metier)) continue;
     if (filtres.verifiesSeulement && !profil.profilVerifie) continue;
+    if (filtres.disponiblesSeulement && profil.disponible === false && profil.id !== filtres.toujoursInclure) {
+      continue;
+    }
     resultat.push(profil);
   }
   return resultat;
+}
+
+// Simulation de PATCH /moi/disponibilite : le prestataire choisit s'il prend de nouvelles demandes.
+export async function modifierDisponibilite(
+  prestataireId: string,
+  disponible: boolean,
+): Promise<{ utilisateur: PrestataireComplet } | { erreur: string }> {
+  await attendre();
+  const comptes = lireUtilisateurs();
+  const index = comptes.findIndex((u) => u.id === prestataireId);
+  const compte = comptes[index];
+  if (!compte || compte.role !== "prestataire") return { erreur: "Prestataire introuvable." };
+  const misAJour: PrestataireComplet = { ...compte, disponible };
+  ecrireCollection("utilisateurs", [...comptes.slice(0, index), misAJour, ...comptes.slice(index + 1)]);
+  return { utilisateur: misAJour };
 }
 
 // ---------- Demandes ----------
