@@ -64,6 +64,18 @@ export default function SceneRecherche({ demande }: { demande: Demande }) {
     () => (reduit || accepte ? (tous ?? []) : (tous ?? []).slice(0, nombreVisible)),
     [tous, nombreVisible, reduit, accepte],
   );
+  const points = useMemo(
+    () =>
+      visibles.map((r) => ({
+        id: r.prestataire.id,
+        nom: r.prestataire.nom,
+        quartier: r.prestataire.quartier,
+        position: r.position,
+        memeQuartier: r.memeQuartier,
+        ton: r.prestataire.profilVerifie ? ("verifie" as const) : ("neutre" as const),
+      })),
+    [visibles],
+  );
   const balayage = !accepte && (tous === null || visibles.length < total);
   const choisi = tous?.find((r) => r.prestataire.id === prestataireId);
   const proches = visibles.filter((r) => r.memeQuartier).length;
@@ -92,7 +104,7 @@ export default function SceneRecherche({ demande }: { demande: Demande }) {
             <h2 className="text-lg font-extrabold sm:text-xl">{titre}</h2>
             <p className="text-sm text-white/75">
               {accepte
-                ? dateAcceptation
+                ? dateAcceptation && Date.parse(dateAcceptation) - Date.parse(demande.creeLe) < 86_400_000
                   ? `Réponse obtenue en ${formaterDuree(Date.parse(dateAcceptation) - Date.parse(demande.creeLe))}.`
                   : "Votre demande est prise en charge."
                 : `${visibles.length} trouvé${visibles.length > 1 ? "s" : ""} · ${proches} à ${quartier} · ${LIBELLES_METIER[metier]}`}
@@ -119,7 +131,7 @@ export default function SceneRecherche({ demande }: { demande: Demande }) {
 
       <div className="grid lg:grid-cols-[1.6fr_1fr]">
         <div>
-          <CarteRecherche centre={centre} resultats={visibles} balayage={balayage} choisiId={prestataireId} />
+          <CarteRecherche centre={centre} points={points} balayage={balayage} choisiId={prestataireId} />
           <p className="px-5 py-2 text-xs text-muted">
             {centre
               ? "Positions approximatives, par quartier (démonstration)."

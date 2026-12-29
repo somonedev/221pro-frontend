@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { BadgeCheck, Info } from "lucide-react";
 import DemandeCarte from "@/components/espace/DemandeCarte";
+import RechercheDemandes from "@/components/espace/recherche/RechercheDemandes";
 import NoteEtoiles from "@/components/espace/NoteEtoiles";
 import {
   getAvisDuPrestataire,
@@ -12,7 +13,7 @@ import {
   getNoteMoyenne,
 } from "@/lib/api";
 import { formaterDate } from "@/lib/format";
-import { trierMissions, trierParUrgence } from "@/lib/regles";
+import { trierMissions } from "@/lib/regles";
 import { LIBELLES_METIER, type Avis, type Demande, type Utilisateur } from "@/lib/types";
 
 type MoiPrestataire = Extract<Utilisateur, { role: "prestataire" }>;
@@ -27,6 +28,17 @@ interface Donnees {
 export default function TableauPrestataire({ moi }: { moi: MoiPrestataire }) {
   const [donnees, setDonnees] = useState<Donnees | null>(null);
 
+  const [version, setVersion] = useState(0);
+
+  // Un client publie dans un autre onglet : la nouvelle demande arrive en direct.
+  useEffect(() => {
+    function surChangement(evenement: StorageEvent) {
+      if (evenement.key?.startsWith("allopro.v")) setVersion((v) => v + 1);
+    }
+    window.addEventListener("storage", surChangement);
+    return () => window.removeEventListener("storage", surChangement);
+  }, []);
+
   // Rechargé à chaque retour sur la page : une demande acceptée disparaît de la liste.
   useEffect(() => {
     let annule = false;
@@ -37,13 +49,13 @@ export default function TableauPrestataire({ moi }: { moi: MoiPrestataire }) {
         getNoteMoyenne(moi.id),
         getAvisDuPrestataire(moi.id),
       ]);
-      if (!annule) setDonnees({ disponibles: trierParUrgence(disponibles), missions, note, avis });
+      if (!annule) setDonnees({ disponibles, missions, note, avis });
     }
     void charger();
     return () => {
       annule = true;
     };
-  }, [moi.id]);
+  }, [moi.id, version]);
 
   const compte = (statut: Demande["statut"]) =>
     donnees?.missions.filter((m) => m.statut === statut).length ?? 0;
@@ -92,6 +104,19 @@ export default function TableauPrestataire({ moi }: { moi: MoiPrestataire }) {
         ))}
       </dl>
 
+      <section className="mt-10">
+        <h2 className="mb-4 text-xl font-extrabold">Demandes disponibles dans vos métiers</h2>
+        {donnees === null ? (
+          <p className="text-muted">Chargement des demandes…</p>
+        ) : (
+          <RechercheDemandes
+            moi={moi}
+            demandes={donnees.disponibles}
+            onAcceptee={() => setVersion((v) => v + 1)}
+          />
+        )}
+      </section>
+
       {missionsActives.length > 0 && (
         <section className="mt-10">
           <div className="flex items-end justify-between gap-4">
@@ -107,24 +132,6 @@ export default function TableauPrestataire({ moi }: { moi: MoiPrestataire }) {
           </div>
         </section>
       )}
-
-      <section className="mt-10">
-        <h2 className="text-xl font-extrabold">Demandes disponibles dans vos métiers</h2>
-        <div className="mt-4 space-y-3">
-          {donnees === null && <p className="text-muted">Chargement des demandes…</p>}
-          {donnees !== null && donnees.disponibles.length === 0 && (
-            <div className="rounded-3xl border border-dashed border-line bg-white p-10 text-center">
-              <p className="text-lg font-bold">Aucune demande disponible pour le moment</p>
-              <p className="mt-2 text-muted">
-                Les nouvelles demandes correspondant à vos métiers apparaîtront ici.
-              </p>
-            </div>
-          )}
-          {donnees?.disponibles.map((demande) => (
-            <DemandeCarte key={demande.id} demande={demande} />
-          ))}
-        </div>
-      </section>
 
       <section className="mt-10">
         <h2 className="text-xl font-extrabold">Votre réputation</h2>

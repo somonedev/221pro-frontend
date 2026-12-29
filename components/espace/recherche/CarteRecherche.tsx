@@ -4,13 +4,22 @@ import "leaflet/dist/leaflet.css";
 import type * as Leaflet from "leaflet";
 import { useEffect, useRef, useState } from "react";
 import { CENTRE_DAKAR, type Position } from "@/lib/quartiers";
-import { initiales, type Resultat } from "@/lib/recherche";
+import { initiales } from "@/lib/recherche";
+
+export interface PointCarte {
+  id: string;
+  nom: string;
+  quartier: string;
+  position: Position | null;
+  memeQuartier: boolean;
+  ton: "verifie" | "neutre" | "urgent";
+}
 
 interface Props {
   centre: Position | null;
-  resultats: Resultat[]; // seulement ceux déjà « trouvés »
+  points: PointCarte[]; // seulement ceux déjà « trouvés »
   balayage: boolean;
-  choisiId: string | null; // prestataire qui a accepté
+  choisiId: string | null; // point mis à l'honneur (acceptation)
 }
 
 // Plusieurs personnes d'un même quartier : on les répartit en couronne pour qu'elles
@@ -30,7 +39,7 @@ function element(classe: string, texte = ""): HTMLDivElement {
   return div;
 }
 
-export default function CarteRecherche({ centre, resultats, balayage, choisiId }: Props) {
+export default function CarteRecherche({ centre, points, balayage, choisiId }: Props) {
   const conteneur = useRef<HTMLDivElement>(null);
   const carte = useRef<{ L: typeof Leaflet; map: Leaflet.Map; marqueurs: Leaflet.LayerGroup } | null>(null);
   const [prete, setPrete] = useState(false);
@@ -80,44 +89,45 @@ export default function CarteRecherche({ centre, resultats, balayage, choisiId }
     const { L, map, marqueurs } = carte.current;
     marqueurs.clearLayers();
     const rangs = new Map<string, number>();
-    const points: Position[] = [[lat, lon]];
+    const vue: Position[] = [[lat, lon]];
 
-    for (const r of resultats) {
+    for (const r of points) {
       if (!r.position) continue;
-      const rang = (rangs.get(r.prestataire.quartier) ?? 0) + 1;
-      rangs.set(r.prestataire.quartier, rang);
+      const rang = (rangs.get(r.quartier) ?? 0) + 1;
+      rangs.set(r.quartier, rang);
       const position = ecarter(r.position, rang);
-      points.push(position);
+      vue.push(position);
 
       const classes = [
         "pin",
-        r.prestataire.profilVerifie ? "pin-verifie" : "",
+        r.ton === "verifie" ? "pin-verifie" : "",
+        r.ton === "urgent" ? "pin-urgent" : "",
         r.memeQuartier ? "pin-proche" : "",
-        choisiId === r.prestataire.id ? "pin-choisi" : "",
-        choisiId && choisiId !== r.prestataire.id ? "pin-efface" : "",
+        choisiId === r.id ? "pin-choisi" : "",
+        choisiId && choisiId !== r.id ? "pin-efface" : "",
       ];
       L.marker(position, {
         icon: L.divIcon({
-          html: element(classes.join(" "), initiales(r.prestataire.nom)),
+          html: element(classes.join(" "), initiales(r.nom)),
           className: "",
           iconSize: [36, 36],
         }),
-        zIndexOffset: (choisiId === r.prestataire.id ? 3000 : 0) + (r.prestataire.profilVerifie ? 1000 : 0),
+        zIndexOffset: (choisiId === r.id ? 3000 : 0) + (r.ton !== "neutre" ? 1000 : 0),
       })
-        .bindTooltip(element("", `${r.prestataire.nom} · ${r.prestataire.quartier}`), { direction: "top", offset: [0, -18] })
+        .bindTooltip(element("", `${r.nom} · ${r.quartier}`), { direction: "top", offset: [0, -18] })
         .addTo(marqueurs);
     }
 
-    if (points.length > 1) {
-      map.flyToBounds(L.latLngBounds(points), { padding: [45, 45], maxZoom: 14, duration: 0.6 });
+    if (vue.length > 1) {
+      map.flyToBounds(L.latLngBounds(vue), { padding: [45, 45], maxZoom: 14, duration: 0.6 });
     }
-  }, [prete, resultats, choisiId, lat, lon]);
+  }, [prete, points, choisiId, lat, lon]);
 
   return (
     <div
       ref={conteneur}
       role="region"
-      aria-label="Carte des prestataires autour du lieu d'intervention"
+      aria-label="Carte de la recherche"
       className="isolate h-80 w-full bg-mist sm:h-[28rem]"
     />
   );

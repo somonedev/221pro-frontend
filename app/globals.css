@@ -103,3 +103,4 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .barre-attente { animation: none; }
 }
+.pin-urgent { background: #dc2626; }

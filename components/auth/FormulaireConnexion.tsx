@@ -4,11 +4,12 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Info, Loader2, LogIn } from "lucide-react";
 import { useAuth } from "@/components/AuthProvider";
+import ComptesDemo from "@/components/auth/ComptesDemo";
 import ChampMotDePasse from "@/components/auth/ChampMotDePasse";
 import ChampTexte from "@/components/auth/ChampTexte";
 import type { CompteDemo } from "@/lib/api";
 import { validerEmail } from "@/lib/formulaires";
-import { LIBELLES_ROLE } from "@/lib/types";
+
 
 interface Erreurs {
   email?: string;
@@ -109,26 +110,7 @@ export default function FormulaireConnexion({ comptes }: { comptes: CompteDemo[]
         </button>
       </form>
 
-      <div className="mt-8">
-        <p className="text-xs font-bold uppercase tracking-widest text-ocean">
-          Comptes de démonstration
-        </p>
-        <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-          {comptes.map((compte) => (
-            <li key={compte.email}>
-              <button
-                type="button"
-                disabled={enCours}
-                onClick={() => ouvrirSession(compte.email)}
-                className="w-full rounded-xl border border-line bg-white px-4 py-3 text-left transition hover:border-sky hover:shadow-md disabled:opacity-60"
-              >
-                <span className="block text-sm font-semibold">{compte.nom}</span>
-                <span className="block text-xs text-muted">{LIBELLES_ROLE[compte.role]}</span>
-              </button>
-            </li>
-          ))}
-        </ul>
-      </div>
+      <ComptesDemo comptes={comptes} desactive={enCours} onChoisir={ouvrirSession} />
     </div>
   );
 }

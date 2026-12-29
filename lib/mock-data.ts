@@ -73,6 +73,36 @@ export const utilisateurs: Utilisateur[] = [
     creeLe: "2026-10-20T08:30:00Z",
   },
   {
+    id: "usr-client-4",
+    role: "client",
+    typeClient: "particulier",
+    nom: "Khady Diop",
+    email: "client4@exemple.sn",
+    telephone: "+221 77 000 00 04",
+    quartier: "Mermoz",
+    creeLe: "2026-10-22T09:00:00Z",
+  },
+  {
+    id: "usr-client-5",
+    role: "client",
+    typeClient: "particulier",
+    nom: "Ibou Ndao",
+    email: "client5@exemple.sn",
+    telephone: "+221 77 000 00 05",
+    quartier: "Ouakam",
+    creeLe: "2026-10-22T09:00:00Z",
+  },
+  {
+    id: "usr-client-6",
+    role: "client",
+    typeClient: "particulier",
+    nom: "Astou Gaye",
+    email: "client6@exemple.sn",
+    telephone: "+221 77 000 00 06",
+    quartier: "Médina",
+    creeLe: "2026-10-22T09:00:00Z",
+  },
+  {
     id: "usr-presta-1",
     role: "prestataire",
     nom: "Ibrahima Sarr",
@@ -149,6 +179,31 @@ export const utilisateurs: Utilisateur[] = [
   prestataireFictif(31, "Sokhna Mbacké", "Point E", "reparation", true),
   prestataireFictif(32, "Waly Ndiaye", "Parcelles Assainies", "reparation", false),
 ];
+
+// Demandes récentes encore sans réponse, pour que chaque métier ait de quoi chercher.
+function demandeEnAttente(
+  numero: number,
+  clientId: string,
+  metier: Metier,
+  quartier: string,
+  titre: string,
+  urgente: boolean,
+  date: string,
+): Demande {
+  return {
+    id: `dem-${numero}`,
+    clientId,
+    prestataireId: null,
+    metier,
+    titre,
+    description: `${titre}. Merci de passer dès que possible.`,
+    quartier,
+    urgente,
+    statut: "en_attente",
+    historique: [{ statut: "en_attente", date }],
+    creeLe: date,
+  };
+}
 
 export const demandes: Demande[] = [
   {
@@ -282,6 +337,18 @@ export const demandes: Demande[] = [
     ],
     creeLe: "2026-12-02T07:50:00Z",
   },
+  demandeEnAttente(9, "usr-client-4", "plomberie", "Mermoz", "Chasse d'eau qui ne s'arrête pas", false, "2026-12-28T10:20:00Z"),
+  demandeEnAttente(10, "usr-client-5", "plomberie", "Ouakam", "Canalisation bouchée dans la douche", false, "2026-12-28T11:20:00Z"),
+  demandeEnAttente(11, "usr-client-6", "plomberie", "Médina", "Tuyau percé sous le lavabo", true, "2026-12-28T12:20:00Z"),
+  demandeEnAttente(12, "usr-client-4", "electricite", "Mermoz", "Coupure de courant dans deux chambres", true, "2026-12-28T13:20:00Z"),
+  demandeEnAttente(13, "usr-client-5", "electricite", "Ouakam", "Installation d'un ventilateur de plafond", false, "2026-12-28T14:20:00Z"),
+  demandeEnAttente(14, "usr-client-6", "electricite", "Médina", "Prise qui chauffe dans la cuisine", true, "2026-12-28T15:20:00Z"),
+  demandeEnAttente(15, "usr-client-4", "climatisation", "Mermoz", "Climatiseur qui coule dans le salon", false, "2026-12-28T16:20:00Z"),
+  demandeEnAttente(16, "usr-client-5", "climatisation", "Ouakam", "Pose d'un climatiseur dans la chambre", false, "2026-12-28T17:20:00Z"),
+  demandeEnAttente(17, "usr-client-6", "climatisation", "Médina", "Climatiseur qui ne s'allume plus", true, "2026-12-29T00:20:00Z"),
+  demandeEnAttente(18, "usr-client-4", "reparation", "Mermoz", "Réfrigérateur qui ne refroidit plus", true, "2026-12-29T01:20:00Z"),
+  demandeEnAttente(19, "usr-client-5", "reparation", "Ouakam", "Four micro-ondes en panne", false, "2026-12-29T02:20:00Z"),
+  demandeEnAttente(20, "usr-client-6", "reparation", "Médina", "Ventilateur qui fait un bruit anormal", false, "2026-12-29T03:20:00Z"),
 ];
 
 export const avis: Avis[] = [
