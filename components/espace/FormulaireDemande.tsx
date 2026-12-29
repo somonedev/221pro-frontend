@@ -1,9 +1,13 @@
 "use client";
 
+import { motion } from "motion/react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Loader2, Send } from "lucide-react";
+import { Loader2, Send, Siren } from "lucide-react";
 import ChampTexte, { classeChamp } from "@/components/auth/ChampTexte";
+import ApercuPrestataires from "@/components/espace/demande/ApercuPrestataires";
+import ChoixMetier from "@/components/espace/demande/ChoixMetier";
+import { THEMES } from "@/components/espace/demande/themes";
 import { useMoi } from "@/components/espace/GardeSession";
 import { publierDemande } from "@/lib/api";
 import {
@@ -13,12 +17,7 @@ import {
   validerDemande,
   type ErreursDemande,
 } from "@/lib/formulaires";
-import { LIBELLES_METIER, METIERS, type Metier } from "@/lib/types";
-
-const carteChoix = (actif: boolean) =>
-  `flex cursor-pointer items-center justify-center rounded-2xl border bg-white p-4 text-center text-sm font-semibold transition focus-within:ring-2 focus-within:ring-sky/60 ${
-    actif ? "border-ocean ring-2 ring-sky/40" : "border-line hover:border-sky"
-  }`;
+import type { Metier } from "@/lib/types";
 
 export default function FormulaireDemande() {
   const router = useRouter();
@@ -83,6 +82,10 @@ export default function FormulaireDemande() {
     router.push(`/espace/demandes/${resultat.demande.id}`);
   }
 
+  // Avancement : une étape par information attendue.
+  const etapes = [metier !== null, titre.trim() !== "", description.trim() !== "", quartier.trim() !== ""];
+  const part = (etapes.filter(Boolean).length / etapes.length) * 100;
+
   return (
     <div className="mx-auto max-w-2xl">
       <p className="text-sm font-bold uppercase tracking-widest text-ocean">Nouvelle demande</p>
@@ -91,7 +94,18 @@ export default function FormulaireDemande() {
         Plus votre description est précise, plus vite un prestataire pourra s&apos;engager.
       </p>
 
-      <form onSubmit={soumettre} noValidate className="mt-8 space-y-6 rounded-3xl border border-line bg-white p-6 sm:p-8">
+      {/* La jauge reste visible sous la barre de navigation pendant qu'on remplit. */}
+      <div className="sticky top-32 z-20 mt-6 rounded-full border border-line bg-white p-1.5 shadow-sm">
+        <div className="h-2.5 overflow-hidden rounded-full bg-line" role="progressbar" aria-label="Avancement de la demande" aria-valuenow={part} aria-valuemin={0} aria-valuemax={100}>
+          <motion.div
+            className="h-full rounded-full bg-linear-to-r from-sky via-accent to-emerald-500"
+            animate={{ width: `${part}%` }}
+            transition={{ type: "spring", stiffness: 120, damping: 20 }}
+          />
+        </div>
+      </div>
+
+      <form onSubmit={soumettre} noValidate className="mt-4 space-y-6 rounded-3xl border border-line bg-white p-6 sm:p-8">
         {erreurGenerale && (
           <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-600">
             {erreurGenerale}
@@ -100,36 +114,25 @@ export default function FormulaireDemande() {
 
         <fieldset aria-describedby={erreurs.metier ? "metier-erreur" : undefined}>
           <legend className="text-sm font-semibold">Métier concerné</legend>
-          <div className="mt-2 grid gap-3 sm:grid-cols-2">
-            {METIERS.map((m, index) => (
-              <label key={m} className={carteChoix(metier === m)}>
-                <input
-                  id={index === 0 ? "metier" : undefined}
-                  type="radio"
-                  name="metier"
-                  value={m}
-                  checked={metier === m}
-                  onChange={() => {
-                    setMetier(m);
-                    effacerErreur("metier");
-                  }}
-                  className="sr-only"
-                />
-                {LIBELLES_METIER[m]}
-              </label>
-            ))}
-          </div>
+          <ChoixMetier
+            valeur={metier}
+            onChoisir={(m) => {
+              setMetier(m);
+              effacerErreur("metier");
+            }}
+          />
           {erreurs.metier && (
             <p id="metier-erreur" className="mt-1.5 text-sm text-red-600">
               {erreurs.metier}
             </p>
           )}
+          {metier && <ApercuPrestataires metier={metier} quartier={quartier} />}
         </fieldset>
 
         <ChampTexte
           id="titre"
           label="Résumé du besoin"
-          placeholder="Ex. : Fuite sous l'évier de la cuisine"
+          placeholder={metier ? THEMES[metier].exemple : "Ex. : Fuite sous l'évier de la cuisine"}
           maxLength={TITRE_MAX + 20}
           value={titre}
           onChange={(e) => {
@@ -182,7 +185,11 @@ export default function FormulaireDemande() {
           erreur={erreurs.quartier}
         />
 
-        <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-line p-4">
+        <label
+          className={`flex cursor-pointer items-start gap-3 rounded-2xl border-2 p-4 transition ${
+            urgente ? "alerte-urgence border-red-500 bg-red-50" : "border-line"
+          }`}
+        >
           <input
             type="checkbox"
             checked={urgente}
@@ -195,14 +202,19 @@ export default function FormulaireDemande() {
               Fuite importante, panne dangereuse : la demande sera signalée comme urgente.
             </span>
           </span>
+          {urgente && (
+            <motion.span initial={{ scale: 0, rotate: -40 }} animate={{ scale: 1, rotate: [0, -12, 12, -8, 8, 0] }} className="ml-auto text-red-600">
+              <Siren className="h-8 w-8" />
+            </motion.span>
+          )}
         </label>
 
         <button
           type="submit"
           disabled={enCours}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-6 py-3.5 font-bold text-navy shadow-lg shadow-accent/20 transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
+          className={`group relative inline-flex w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-accent px-6 py-4 text-lg font-extrabold text-navy shadow-lg shadow-accent/30 transition hover:scale-[1.02] disabled:cursor-not-allowed disabled:opacity-60 ${part === 100 ? "bouton-pret" : ""}`}
         >
-          {enCours ? <Loader2 className="h-5 w-5 animate-spin" /> : <Send className="h-5 w-5" />}
+          {enCours ? <Loader2 className="h-5 w-5 animate-spin" /> : <Send className="h-5 w-5 transition group-hover:-translate-y-1 group-hover:translate-x-1" />}
           Publier ma demande
         </button>
       </form>

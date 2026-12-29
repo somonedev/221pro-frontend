@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { AlertTriangle, CheckCircle2, Clock, Loader2, MapPin, Phone, Radar, RotateCcw } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import Avatar from "@/components/profil/Avatar";
@@ -30,6 +31,7 @@ const DELAI_DEMANDE = 500;
 
 export default function RechercheDemandes({ moi, demandes, onAcceptee }: Props) {
   const reduit = useReducedMotion();
+  const router = useRouter();
   const [noms, setNoms] = useState<Record<string, string>>({});
   const [photos, setPhotos] = useState<Record<string, string | undefined>>({});
   const [nombreVisible, setNombreVisible] = useState(0);
@@ -188,10 +190,10 @@ export default function RechercheDemandes({ moi, demandes, onAcceptee }: Props) 
 
       <div className="grid lg:grid-cols-[1.3fr_1fr]">
         <div>
-          <CarteRecherche centre={centre} points={points} balayage={balayage} choisiId={null} />
+          <CarteRecherche centre={centre} points={points} balayage={balayage} choisiId={null} onChoisir={(id) => router.push(`/espace/demandes/${id}`)} />
           <p className="px-5 py-2 text-xs text-muted">
             {centre
-              ? "Positions approximatives, par quartier (démonstration). En rouge : urgent."
+              ? "Positions approximatives, par quartier (démonstration). En rouge : urgent. Touchez un marqueur pour ouvrir la demande."
               : `Le quartier « ${moi.quartier} » n'est pas encore placé sur la carte.`}
           </p>
         </div>

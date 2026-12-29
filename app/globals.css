@@ -124,3 +124,38 @@ body {
 .pin-photo.pin-attente { border-color: #f59e0b; }
 .pin-photo.pin-urgent { border-color: #dc2626; }
 .pin-photo.pin-terminee, .pin-photo.pin-choisi { border-color: #047857; }
+
+/* ---------- Page « Nouvelle demande » ---------- */
+.particules { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.3s; }
+.carte-metier:hover .particules, .carte-active .particules { opacity: 0.55; }
+.particules > span { position: absolute; top: 0; font-size: 18px; animation: tombe 2s linear infinite both; }
+.particules-neige > span { animation: neige 3s linear infinite both; }
+.particules-eclair > span { top: 25%; animation: eclair 1.3s ease-in-out infinite both; }
+.particules-tourne > span { top: 30%; animation: tourne 2.4s linear infinite; }
+.particules > span:nth-child(even) { margin-top: 2rem; }
+@keyframes tombe { from { translate: 0 -30px; } to { translate: 0 180px; } }
+@keyframes neige {
+  from { translate: 0 -30px; rotate: 0deg; }
+  50% { translate: 14px 70px; }
+  to { translate: 0 180px; rotate: 360deg; }
+}
+@keyframes eclair {
+  0%, 60%, 100% { opacity: 0; scale: 0.6; }
+  70% { opacity: 1; scale: 1.4; }
+  80% { opacity: 0.2; }
+  90% { opacity: 1; }
+}
+@keyframes tourne { to { rotate: 360deg; } }
+.alerte-urgence { animation: alerte 1.4s ease-out infinite; }
+.bouton-pret::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.65) 50%, transparent 65%);
+  animation: reflet 2.2s ease-in-out infinite;
+}
+@keyframes reflet { from { translate: -100% 0; } to { translate: 100% 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .particules { display: none; }
+  .alerte-urgence, .bouton-pret::after { animation: none; }
+}

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AlertTriangle, CheckCircle2, ClipboardList, Flag, Handshake, Star, Wrench } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
+import Avatar from "@/components/profil/Avatar";
 import CarteRecherche, { type PointCarte } from "@/components/espace/recherche/CarteRecherche";
 import { formaterDuree } from "@/components/espace/recherche/Chronometre";
 import { getAvisDuPrestataire, getProfilPublic, getSignalements } from "@/lib/api";
@@ -35,6 +36,7 @@ interface Evenement {
   date: string;
   texte: string;
   lien: string;
+  acteur: string; // la personne qui a fait l'action
 }
 
 interface Complements {
@@ -104,21 +106,21 @@ export default function VueEnDirect({ adminId, demandes }: { adminId: string; de
       for (const etape of d.historique) {
         const commun = { id: `${d.id}-${etape.statut}`, date: etape.date, lien: `/espace/demandes/${d.id}` };
         if (etape.statut === "en_attente") {
-          liste.push({ ...commun, type: "publication", texte: `${nom(d.clientId)} a publié « ${d.titre} »` });
+          liste.push({ ...commun, type: "publication", acteur: d.clientId, texte: `${nom(d.clientId)} a publié « ${d.titre} »` });
         } else if (etape.statut === "acceptee") {
-          liste.push({ ...commun, type: "acceptation", texte: `${nom(d.prestataireId)} a accepté la demande de ${nom(d.clientId)}` });
+          liste.push({ ...commun, type: "acceptation", acteur: d.prestataireId ?? "", texte: `${nom(d.prestataireId)} a accepté la demande de ${nom(d.clientId)}` });
         } else if (etape.statut === "en_cours") {
-          liste.push({ ...commun, type: "intervention", texte: `${nom(d.prestataireId)} intervient chez ${nom(d.clientId)}` });
+          liste.push({ ...commun, type: "intervention", acteur: d.prestataireId ?? "", texte: `${nom(d.prestataireId)} intervient chez ${nom(d.clientId)}` });
         } else {
-          liste.push({ ...commun, type: "cloture", texte: `${nom(d.clientId)} a validé la fin de « ${d.titre} »` });
+          liste.push({ ...commun, type: "cloture", acteur: d.clientId, texte: `${nom(d.clientId)} a validé la fin de « ${d.titre} »` });
         }
       }
     }
     for (const a of infos.avis) {
-      liste.push({ id: a.id, type: "avis", date: a.creeLe, lien: `/espace/demandes/${a.demandeId}`, texte: `${nom(a.auteurId)} a noté ${nom(a.prestataireId)} ${a.note}/5` });
+      liste.push({ id: a.id, type: "avis", acteur: a.auteurId, date: a.creeLe, lien: `/espace/demandes/${a.demandeId}`, texte: `${nom(a.auteurId)} a noté ${nom(a.prestataireId)} ${a.note}/5` });
     }
     for (const s of infos.signalements) {
-      liste.push({ id: s.id, type: "signalement", date: s.creeLe, lien: "/espace/signalements", texte: `${nom(s.auteurId)} a signalé ${nom(s.utilisateurViseId)}` });
+      liste.push({ id: s.id, type: "signalement", acteur: s.auteurId, date: s.creeLe, lien: "/espace/signalements", texte: `${nom(s.auteurId)} a signalé ${nom(s.utilisateurViseId)}` });
     }
     return liste.sort((a, b) => Date.parse(b.date) - Date.parse(a.date)).slice(0, 12);
   }, [demandes, infos]);
@@ -189,8 +191,14 @@ export default function VueEnDirect({ adminId, demandes }: { adminId: string; de
                 return (
                   <motion.li key={e.id} layout initial={{ opacity: 0, y: -16, backgroundColor: "#fde68a" }} animate={{ opacity: 1, y: 0, backgroundColor: "#ffffff" }} transition={{ backgroundColor: { duration: 2.5 } }} className="rounded-2xl">
                     <Link href={e.lien} className="flex gap-3 rounded-2xl p-2 transition hover:bg-mist">
-                      <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full ${couleur}`}>
-                        <Icone className="h-4 w-4" />
+                      {/* La photo de la personne, avec en pastille le type d'action. */}
+                      <span className="relative h-11 w-11 shrink-0">
+                        <Avatar nom={infos?.noms[e.acteur] ?? "?"} photo={infos?.photos[e.acteur]} />
+                        <span className="absolute -bottom-1 -right-1 rounded-full bg-white p-0.5">
+                          <span className={`grid h-5 w-5 place-items-center rounded-full ${couleur}`}>
+                            <Icone className="h-3 w-3" />
+                          </span>
+                        </span>
                       </span>
                       <span className="min-w-0">
                         <span className="block text-sm font-semibold">{e.texte}</span>
