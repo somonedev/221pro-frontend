@@ -29,3 +29,77 @@ body {
     scroll-behavior: auto;
   }
 }
+
+/* ---------- Scène de recherche (carte) ---------- */
+.radar { pointer-events: none; }
+.radar-onde, .radar-point { position: absolute; border-radius: 9999px; }
+.radar-onde {
+  inset: 0;
+  border: 2px solid var(--color-ocean);
+  background: rgb(119 169 216 / 0.2);
+  opacity: 0;
+  animation: onde 2.4s ease-out infinite;
+}
+.radar-onde-2 { animation-delay: 1.2s; }
+.radar-point {
+  left: calc(50% - 10px);
+  top: calc(50% - 10px);
+  width: 20px;
+  height: 20px;
+  background: var(--color-accent);
+  border: 4px solid white;
+  box-shadow: 0 0 18px 6px rgb(255 176 32 / 0.6);
+}
+/* faisceau tournant, pendant la recherche seulement */
+.recherche-en-cours .radar > div::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: conic-gradient(rgb(49 90 133 / 0.45), transparent 90deg);
+  transform: scaleX(-1);
+  animation: balayage 1.6s linear infinite;
+}
+.pin {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  border: 3px solid white;
+  background: var(--color-muted);
+  color: white;
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: 0 4px 12px rgb(11 22 48 / 0.35);
+  animation: apparition 0.4s ease-out;
+}
+.pin-verifie { background: var(--color-ocean); }
+.pin-proche { border-color: var(--color-accent); box-shadow: 0 0 14px 4px rgb(255 176 32 / 0.55); }
+.pin-choisi { background: #047857; scale: 1.35; }
+.pin-efface { opacity: 0.3; }
+
+@keyframes onde {
+  0% { transform: scale(0.1); opacity: 1; }
+  100% { transform: scale(1); opacity: 0; }
+}
+@keyframes balayage {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes apparition {
+  from { transform: scale(0); }
+  70% { transform: scale(1.2); }
+  to { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .radar-onde, .pin, .recherche-en-cours .radar > div::before { animation: none; }
+}
+.barre-attente { animation: attente 1.8s ease-in-out infinite; }
+@keyframes attente {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(300%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .barre-attente { animation: none; }
+}

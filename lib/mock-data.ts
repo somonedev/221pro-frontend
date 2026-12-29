@@ -1,6 +1,35 @@
-import type { Avis, Demande, Signalement, Utilisateur } from "./types";
+import type { Avis, Demande, Metier, Signalement, Utilisateur } from "./types";
 
 // Toutes ces données sont FICTIVES : faux noms, faux numéros, domaine d'e-mail inexistant.
+
+const DESCRIPTIONS: Record<Metier, string> = {
+  plomberie: "Fuites, canalisations et installations sanitaires.",
+  electricite: "Dépannage et installations électriques.",
+  climatisation: "Pose, entretien et dépannage de climatiseurs.",
+  reparation: "Réparation d'électroménager à domicile.",
+};
+
+// Prestataires supplémentaires (fictifs eux aussi), pour que la recherche ait de la matière.
+function prestataireFictif(
+  numero: number,
+  nom: string,
+  quartier: string,
+  metier: Metier,
+  profilVerifie: boolean,
+): Utilisateur {
+  return {
+    id: `usr-presta-${numero}`,
+    role: "prestataire",
+    nom,
+    email: `prestataire${numero}@exemple.sn`,
+    telephone: `+221 77 000 01 ${String(numero).padStart(2, "0")}`,
+    quartier,
+    metiers: [metier],
+    description: DESCRIPTIONS[metier],
+    profilVerifie,
+    creeLe: "2026-10-09T09:00:00Z",
+  };
+}
 
 export const utilisateurs: Utilisateur[] = [
   {
@@ -91,6 +120,34 @@ export const utilisateurs: Utilisateur[] = [
     profilVerifie: false,
     creeLe: "2026-12-01T15:10:00Z",
   },
+  prestataireFictif(5, "Abdoulaye Gueye", "Médina", "plomberie", true),
+  prestataireFictif(6, "Pape Diouf", "Médina", "plomberie", false),
+  prestataireFictif(7, "Serigne Faye", "Fann", "plomberie", true),
+  prestataireFictif(8, "Modou Seck", "Plateau", "plomberie", true),
+  prestataireFictif(9, "Lamine Cissé", "Grand Dakar", "plomberie", false),
+  prestataireFictif(10, "Babacar Thiam", "Ouakam", "plomberie", true),
+  prestataireFictif(11, "Alioune Kane", "Parcelles Assainies", "plomberie", false),
+  prestataireFictif(12, "Assane Diop", "Médina", "electricite", true),
+  prestataireFictif(13, "Khadim Niang", "Médina", "electricite", false),
+  prestataireFictif(14, "Malick Ba", "Point E", "electricite", true),
+  prestataireFictif(15, "Aminata Sy", "Mermoz", "electricite", true),
+  prestataireFictif(16, "Boubacar Camara", "Grand Yoff", "electricite", false),
+  prestataireFictif(17, "Djibril Wade", "HLM", "electricite", true),
+  prestataireFictif(18, "Saliou Ndour", "Yoff", "electricite", false),
+  prestataireFictif(19, "Omar Sène", "Médina", "climatisation", true),
+  prestataireFictif(20, "Mariama Barry", "Médina", "climatisation", false),
+  prestataireFictif(21, "Idrissa Sagna", "Plateau", "climatisation", true),
+  prestataireFictif(22, "El Hadji Lô", "Sacré-Cœur", "climatisation", true),
+  prestataireFictif(23, "Youssou Diagne", "Almadies", "climatisation", false),
+  prestataireFictif(24, "Seydou Sow", "Liberté 6", "climatisation", true),
+  prestataireFictif(25, "Ndèye Fatou Mbengue", "Yoff", "climatisation", false),
+  prestataireFictif(26, "Aliou Badji", "Médina", "reparation", true),
+  prestataireFictif(27, "Coumba Diallo", "Médina", "reparation", true),
+  prestataireFictif(28, "Tidiane Sall", "Médina", "reparation", false),
+  prestataireFictif(29, "Moustapha Dieng", "Fann", "reparation", true),
+  prestataireFictif(30, "Adama Coly", "Grand Dakar", "reparation", false),
+  prestataireFictif(31, "Sokhna Mbacké", "Point E", "reparation", true),
+  prestataireFictif(32, "Waly Ndiaye", "Parcelles Assainies", "reparation", false),
 ];
 
 export const demandes: Demande[] = [

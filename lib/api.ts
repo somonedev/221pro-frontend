@@ -38,7 +38,7 @@ function attendre(): Promise<void> {
 // la collection complète est enregistrée et devient la référence.
 // Si tu changes mock-data.ts, augmente le numéro de version pour repartir de zéro.
 
-const PREFIXE = "allopro.v2.";
+const PREFIXE = "allopro.v3.";
 
 function lireCollection<T>(nom: string, depart: T[]): T[] {
   if (typeof window === "undefined") return depart;
@@ -345,7 +345,10 @@ export interface CompteDemo {
 // Volontairement synchrone et sans latence : la page de connexion est pré-calculée à la
 // compilation, et cette liste disparaîtra avec la simulation.
 export function getComptesDemo(): CompteDemo[] {
-  return utilisateursDepart.map((u) => ({ email: u.email, nom: u.nom, role: u.role }));
+  // On ne propose que les comptes principaux, pas tous les prestataires fictifs.
+  return utilisateursDepart
+    .filter((u) => u.role !== "prestataire" || /^usr-presta-[1-4]$/.test(u.id))
+    .map((u) => ({ email: u.email, nom: u.nom, role: u.role }));
 }
 
 // Simulation : on retrouve le compte par son e-mail. Le mot de passe n'est PAS vérifié.

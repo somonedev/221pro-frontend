@@ -7,6 +7,7 @@ import FormulaireAvis from "@/components/espace/FormulaireAvis";
 import FormulaireSignalement from "@/components/espace/FormulaireSignalement";
 import FriseStatuts from "@/components/espace/FriseStatuts";
 import NoteEtoiles from "@/components/espace/NoteEtoiles";
+import SceneRecherche from "@/components/espace/recherche/SceneRecherche";
 import StatutBadge from "@/components/espace/StatutBadge";
 import { useMoi } from "@/components/espace/GardeSession";
 import {
@@ -73,6 +74,16 @@ export default function DetailDemande({ id }: { id: string }) {
       annule = true;
     };
   }, [id, moi, version]);
+
+  // Mise à jour en direct : quand un autre onglet modifie les données (un prestataire
+  // accepte, par exemple), le navigateur envoie l'événement « storage » et on recharge.
+  useEffect(() => {
+    function surChangement(evenement: StorageEvent) {
+      if (evenement.key?.startsWith("allopro.v")) setVersion((v) => v + 1);
+    }
+    window.addEventListener("storage", surChangement);
+    return () => window.removeEventListener("storage", surChangement);
+  }, []);
 
   async function franchirEtape() {
     setAction({ enCours: true, erreur: null });
@@ -147,6 +158,12 @@ export default function DetailDemande({ id }: { id: string }) {
           )}
         </div>
       </header>
+
+      {/* La recherche : visible par le client tant que la mission n'a pas démarré. */}
+      {moi.id === demande.clientId &&
+        (demande.statut === "en_attente" || demande.statut === "acceptee") && (
+          <SceneRecherche key={demande.id} demande={demande} />
+        )}
 
       <div className="grid gap-6 lg:grid-cols-[1.5fr_1fr]">
         <div className="space-y-6">
