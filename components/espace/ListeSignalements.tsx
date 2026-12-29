@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { ArrowRight, CheckCircle2, Loader2, ShieldCheck } from "lucide-react";
+import Avatar from "@/components/profil/Avatar";
 import { useMoi } from "@/components/espace/GardeSession";
 import { getProfilPublic, getSignalements, traiterSignalement } from "@/lib/api";
 import { formaterDateHeure } from "@/lib/format";
@@ -19,8 +20,9 @@ interface Donnees {
 function Personne({ profil }: { profil: ProfilPublic | null | undefined }) {
   if (!profil) return <span className="text-muted">Compte supprimé</span>;
   return (
-    <span>
-      <span className="font-semibold">{profil.nom}</span>{" "}
+    <span className="inline-flex items-center gap-2">
+      <Avatar nom={profil.nom} photo={profil.photo} taille="h-8 w-8 text-xs" />
+      <span className="font-semibold">{profil.nom}</span>
       <span className="text-muted">({LIBELLES_ROLE[profil.role].toLowerCase()})</span>
     </span>
   );

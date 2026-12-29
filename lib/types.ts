@@ -9,6 +9,7 @@ export interface ProfilBase {
   nom: string;
   quartier: string;
   creeLe: string;
+  photo?: string; // adresse de l'image (facultative)
 }
 
 export interface Client extends ProfilBase {

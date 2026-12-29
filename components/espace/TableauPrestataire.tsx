@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { BadgeCheck, Info } from "lucide-react";
+import { BoutonPhoto } from "@/components/profil/PhotoProfil";
 import DemandeCarte from "@/components/espace/DemandeCarte";
 import RechercheDemandes from "@/components/espace/recherche/RechercheDemandes";
 import NoteEtoiles from "@/components/espace/NoteEtoiles";
@@ -74,7 +75,10 @@ export default function TableauPrestataire({ moi }: { moi: MoiPrestataire }) {
   return (
     <div>
       <p className="text-sm font-bold uppercase tracking-widest text-ocean">Espace prestataire</p>
-      <h1 className="mt-1 text-3xl font-extrabold">Bonjour, {moi.nom}</h1>
+      <div className="mt-2 flex items-center gap-4">
+        <BoutonPhoto moi={moi} taille="h-16 w-16 text-xl" />
+        <h1 className="text-3xl font-extrabold">Bonjour, {moi.nom}</h1>
+      </div>
       <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-muted">
         {moi.metiers.map((m) => LIBELLES_METIER[m]).join(" · ")}
         {moi.profilVerifie && (

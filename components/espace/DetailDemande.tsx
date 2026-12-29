@@ -9,6 +9,7 @@ import FriseStatuts from "@/components/espace/FriseStatuts";
 import NoteEtoiles from "@/components/espace/NoteEtoiles";
 import SceneRecherche from "@/components/espace/recherche/SceneRecherche";
 import StatutBadge from "@/components/espace/StatutBadge";
+import Avatar from "@/components/profil/Avatar";
 import { useMoi } from "@/components/espace/GardeSession";
 import {
   avancerStatut,
@@ -235,6 +236,7 @@ export default function DetailDemande({ id }: { id: string }) {
             {interlocuteur ? (
               <div className="mt-3">
                 <p className="flex flex-wrap items-center gap-2 font-semibold">
+                  <Avatar nom={interlocuteur.nom} photo={interlocuteur.photo} />
                   {nomAffiche(interlocuteur)}
                   {interlocuteur.role === "prestataire" && interlocuteur.profilVerifie && (
                     <span className="inline-flex items-center gap-1 rounded-full bg-sky/20 px-2 py-0.5 text-xs font-bold text-ocean">

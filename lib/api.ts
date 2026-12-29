@@ -38,7 +38,7 @@ function attendre(): Promise<void> {
 // la collection complète est enregistrée et devient la référence.
 // Si tu changes mock-data.ts, augmente le numéro de version pour repartir de zéro.
 
-const PREFIXE = "allopro.v4.";
+const PREFIXE = "allopro.v5.";
 
 function lireCollection<T>(nom: string, depart: T[]): T[] {
   if (typeof window === "undefined") return depart;
@@ -102,7 +102,7 @@ function horodatageApres(precedente?: string): string {
 // Liste blanche : on recopie champ par champ ce qui peut être montré à n'importe qui.
 // Si un champ sensible est ajouté un jour à Utilisateur, il ne fuitera pas par erreur.
 function versProfilPublic(u: Utilisateur): ProfilPublic {
-  const base = { id: u.id, nom: u.nom, quartier: u.quartier, creeLe: u.creeLe };
+  const base = { id: u.id, nom: u.nom, quartier: u.quartier, creeLe: u.creeLe, photo: u.photo };
   switch (u.role) {
     case "client":
       return { ...base, role: "client", typeClient: u.typeClient, nomStructure: u.nomStructure };
@@ -340,6 +340,7 @@ export interface CompteDemo {
   nom: string;
   role: Role;
   quartier: string;
+  photo?: string;
   metier?: Metier; // prestataires seulement
   verifie?: boolean;
 }
@@ -353,6 +354,7 @@ export function getComptesDemo(): CompteDemo[] {
     nom: u.nom,
     role: u.role,
     quartier: u.quartier,
+    photo: u.photo,
     ...(u.role === "prestataire" && { metier: u.metiers[0], verifie: u.profilVerifie }),
   }));
 }
@@ -410,6 +412,31 @@ export async function creerCompte(
 
   ecrireCollection("utilisateurs", [...existants, utilisateur]);
   return { utilisateur };
+}
+
+// Simulation de PATCH /moi/photo. « null » retire la photo.
+export async function modifierPhoto(
+  utilisateurId: string,
+  photo: string | null,
+): Promise<{ utilisateur: Utilisateur } | { erreur: string }> {
+  await attendre();
+  const comptes = lireUtilisateurs();
+  const index = comptes.findIndex((u) => u.id === utilisateurId);
+  if (index === -1) return { erreur: "Compte introuvable." };
+  const compte = comptes[index];
+  if (!photo && compte.role === "prestataire" && compte.profilVerifie) {
+    return { erreur: "Un profil vérifié doit garder une photo." };
+  }
+  const misAJour: Utilisateur = { ...compte, photo: photo ?? undefined };
+  try {
+    window.localStorage.setItem(
+      PREFIXE + "utilisateurs",
+      JSON.stringify([...comptes.slice(0, index), misAJour, ...comptes.slice(index + 1)]),
+    );
+  } catch {
+    return { erreur: "Le navigateur n'a plus de place pour enregistrer cette photo." };
+  }
+  return { utilisateur: misAJour };
 }
 
 // ---------- Signalements ----------
@@ -493,6 +520,9 @@ export async function changerVerificationProfil(
   const index = comptes.findIndex((u) => u.id === prestataireId);
   const cible = comptes[index];
   if (!cible || cible.role !== "prestataire") return { erreur: "Prestataire introuvable." };
+  if (verifie && !cible.photo) {
+    return { erreur: "Une photo de profil est nécessaire avant de vérifier ce prestataire." };
+  }
   const misAJour: PrestataireComplet = { ...cible, profilVerifie: verifie };
   ecrireCollection("utilisateurs", [...comptes.slice(0, index), misAJour, ...comptes.slice(index + 1)]);
   return { utilisateur: misAJour };

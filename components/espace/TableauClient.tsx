@@ -1,5 +1,6 @@
 "use client";
 
+import { BoutonPhoto } from "@/components/profil/PhotoProfil";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { PlusCircle } from "lucide-react";
@@ -38,7 +39,10 @@ export default function TableauClient() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-sm font-bold uppercase tracking-widest text-ocean">Espace client</p>
-          <h1 className="mt-1 text-3xl font-extrabold">Bonjour, {moi.nom}</h1>
+          <div className="mt-2 flex items-center gap-4">
+            <BoutonPhoto moi={moi} taille="h-16 w-16 text-xl" />
+            <h1 className="text-3xl font-extrabold">Bonjour, {moi.nom}</h1>
+          </div>
         </div>
         <Link
           href="/espace/demandes/nouvelle"

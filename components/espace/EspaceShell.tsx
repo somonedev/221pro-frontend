@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { Suspense, useEffect } from "react";
 import { ClipboardList, Flag, Hammer, Inbox, LayoutDashboard, LogOut, PhoneCall, PlusCircle, RotateCcw, UserCheck } from "lucide-react";
 import { useAuth } from "@/components/AuthProvider";
+import { BoutonPhoto, PhotoProfilProvider } from "@/components/profil/PhotoProfil";
 import { reinitialiserDonneesDemo } from "@/lib/api";
 import { LIBELLES_ROLE, type Role } from "@/lib/types";
 
@@ -79,9 +80,10 @@ export default function EspaceShell({ children }: { children: React.ReactNode })
   // Le cadre (logo, pied de page) s'affiche toujours ; la partie propre à la personne
   // (nom, navigation, déconnexion) apparaît dès que la session est connue.
   return (
+    <PhotoProfilProvider>
     <div className="flex min-h-screen flex-col bg-mist">
-      <header className="border-b border-line bg-white">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4">
+      <header className="sticky top-0 z-30 border-b border-line bg-white/95 shadow-sm backdrop-blur">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-3">
           <Link href="/" className="flex items-center gap-2.5 text-lg font-extrabold text-navy">
             <span className="grid h-9 w-9 place-items-center rounded-xl bg-linear-to-br from-sky to-ocean text-white">
               <PhoneCall className="h-5 w-5" />
@@ -91,7 +93,8 @@ export default function EspaceShell({ children }: { children: React.ReactNode })
             </span>
           </Link>
           {utilisateur && (
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-3 sm:gap-4">
+              {utilisateur.role !== "admin" && <BoutonPhoto moi={utilisateur} taille="h-10 w-10 text-sm" />}
               <p className="hidden text-right text-sm leading-tight sm:block">
                 <span className="block font-semibold">{utilisateur.nom}</span>
                 <span className="text-muted">{LIBELLES_ROLE[utilisateur.role]}</span>
@@ -123,5 +126,6 @@ export default function EspaceShell({ children }: { children: React.ReactNode })
         </button>
       </footer>
     </div>
+    </PhotoProfilProvider>
   );
 }

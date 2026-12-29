@@ -31,7 +31,7 @@ function prestataireFictif(
   };
 }
 
-export const utilisateurs: Utilisateur[] = [
+const comptes: Utilisateur[] = [
   {
     id: "usr-admin-1",
     role: "admin",
@@ -179,6 +179,43 @@ export const utilisateurs: Utilisateur[] = [
   prestataireFictif(31, "Sokhna Mbacké", "Point E", "reparation", true),
   prestataireFictif(32, "Waly Ndiaye", "Parcelles Assainies", "reparation", false),
 ];
+
+// Portraits illustrés (public/avatars). Les comptes absents de la liste gardent leurs initiales.
+const AVEC_PHOTO = new Set([
+  "usr-client-2",
+  "usr-client-3",
+  "usr-client-4",
+  "usr-client-6",
+  "usr-presta-1",
+  "usr-presta-2",
+  "usr-presta-3",
+  "usr-presta-5",
+  "usr-presta-6",
+  "usr-presta-7",
+  "usr-presta-8",
+  "usr-presta-10",
+  "usr-presta-12",
+  "usr-presta-14",
+  "usr-presta-15",
+  "usr-presta-16",
+  "usr-presta-17",
+  "usr-presta-18",
+  "usr-presta-19",
+  "usr-presta-21",
+  "usr-presta-22",
+  "usr-presta-23",
+  "usr-presta-24",
+  "usr-presta-25",
+  "usr-presta-26",
+  "usr-presta-27",
+  "usr-presta-29",
+  "usr-presta-30",
+  "usr-presta-31",
+]);
+
+export const utilisateurs: Utilisateur[] = comptes.map((u) =>
+  AVEC_PHOTO.has(u.id) ? { ...u, photo: `/avatars/${u.id}.svg` } : u,
+);
 
 // Demandes récentes encore sans réponse, pour que chaque métier ait de quoi chercher.
 function demandeEnAttente(

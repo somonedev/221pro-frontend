@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
 import { AlertTriangle, CheckCircle2, Clock, Loader2, MapPin, Phone, Radar, RotateCcw } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
+import Avatar from "@/components/profil/Avatar";
 import CarteRecherche from "@/components/espace/recherche/CarteRecherche";
 import { formaterDuree } from "@/components/espace/recherche/Chronometre";
 import { avancerStatut, getContactAutrePartie, getProfilPublic } from "@/lib/api";
@@ -30,6 +31,7 @@ const DELAI_DEMANDE = 500;
 export default function RechercheDemandes({ moi, demandes, onAcceptee }: Props) {
   const reduit = useReducedMotion();
   const [noms, setNoms] = useState<Record<string, string>>({});
+  const [photos, setPhotos] = useState<Record<string, string | undefined>>({});
   const [nombreVisible, setNombreVisible] = useState(0);
   const [succes, setSucces] = useState<Succes | null>(null);
   const [enCours, setEnCours] = useState<string | null>(null);
@@ -60,6 +62,7 @@ export default function RechercheDemandes({ moi, demandes, onAcceptee }: Props) 
     void Promise.all(demandes.map((d) => getProfilPublic(d.clientId))).then((profils) => {
       if (annule) return;
       setNoms(Object.fromEntries(profils.flatMap((p) => (p ? [[p.id, p.nom]] : []))));
+      setPhotos(Object.fromEntries(profils.flatMap((p) => (p ? [[p.id, p.photo]] : []))));
     });
     return () => {
       annule = true;
@@ -94,12 +97,13 @@ export default function RechercheDemandes({ moi, demandes, onAcceptee }: Props) 
       visibles.map((d) => ({
         id: d.id,
         nom: noms[d.clientId] ?? "Client",
+        photo: photos[d.clientId],
         quartier: d.quartier,
         position: positionQuartier(d.quartier),
         memeQuartier: cleQuartier(d.quartier) === cleQuartier(moi.quartier),
         ton: d.urgente ? ("urgent" as const) : ("verifie" as const),
       })),
-    [visibles, noms, moi.quartier],
+    [visibles, noms, photos, moi.quartier],
   );
 
   async function accepter(demande: Demande) {
@@ -222,7 +226,10 @@ export default function RechercheDemandes({ moi, demandes, onAcceptee }: Props) 
                     )}
                     {memeQuartier && <span className="text-ocean">Dans votre quartier</span>}
                   </div>
-                  <p className="mt-1 font-bold">{demande.titre}</p>
+                  <div className="mt-2 flex items-center gap-3">
+                    <Avatar nom={noms[demande.clientId] ?? "Client"} photo={photos[demande.clientId]} />
+                    <p className="font-bold">{demande.titre}</p>
+                  </div>
                   <p className="flex flex-wrap items-center gap-x-3 text-sm text-muted">
                     <span className="inline-flex items-center gap-1">
                       <MapPin className="h-3.5 w-3.5" /> {demande.quartier}

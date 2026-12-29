@@ -39,6 +39,7 @@ interface Evenement {
 
 interface Complements {
   noms: Record<string, string>;
+  photos: Record<string, string | undefined>;
   avis: Avis[];
   signalements: Signalement[];
 }
@@ -63,7 +64,8 @@ export default function VueEnDirect({ adminId, demandes }: { adminId: string; de
       ];
       const profils = await Promise.all(ids.map(getProfilPublic));
       const noms = Object.fromEntries(profils.flatMap((p) => (p ? [[p.id, p.nom]] : [])));
-      if (!annule) setInfos({ noms, avis, signalements });
+      const photos = Object.fromEntries(profils.flatMap((p) => (p ? [[p.id, p.photo]] : [])));
+      if (!annule) setInfos({ noms, photos, avis, signalements });
     }
     void charger();
     return () => {
@@ -85,6 +87,7 @@ export default function VueEnDirect({ adminId, demandes }: { adminId: string; de
       demandes.map((d) => ({
         id: d.id,
         nom: infos?.noms[d.clientId] ?? "Client",
+        photo: infos?.photos[d.clientId],
         quartier: d.quartier,
         position: positionQuartier(d.quartier),
         memeQuartier: false,
@@ -179,7 +182,7 @@ export default function VueEnDirect({ adminId, demandes }: { adminId: string; de
 
         <div className="border-t border-line lg:border-l lg:border-t-0">
           <p className="border-b border-line px-5 py-4 font-extrabold">Activité récente</p>
-          <ul className="max-h-[30rem] space-y-1 overflow-y-auto p-3">
+          <ul className="max-h-120 space-y-1 overflow-y-auto p-3">
             <AnimatePresence initial={false}>
               {evenements.map((e) => {
                 const [Icone, couleur] = ICONES[e.type];

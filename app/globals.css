@@ -114,3 +114,13 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .pin-urgent { animation: none; }
 }
+.pin-photo { overflow: hidden; width: 40px; height: 40px; }
+/* Leaflet impose « width: auto » aux images de ses marqueurs : sans un sélecteur plus
+   précis, une grande photo s'affiche à sa taille réelle et seul son coin reste visible. */
+.leaflet-container .leaflet-marker-pane .pin-photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 9999px; }
+.pin-photo.pin-verifie, .pin-photo.pin-attente, .pin-photo.pin-urgent, .pin-photo.pin-terminee { padding: 0; }
+.pin-photo.pin-verifie { border-color: var(--color-ocean); }
+.pin-photo.pin-proche { border-color: var(--color-accent); }
+.pin-photo.pin-attente { border-color: #f59e0b; }
+.pin-photo.pin-urgent { border-color: #dc2626; }
+.pin-photo.pin-terminee, .pin-photo.pin-choisi { border-color: #047857; }

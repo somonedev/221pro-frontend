@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { BadgeCheck, Loader2, Mail, MapPin, Phone, Search, Undo2 } from "lucide-react";
+import Avatar from "@/components/profil/Avatar";
 import { useMoi } from "@/components/espace/GardeSession";
 import { changerVerificationProfil, getPrestatairesPourAdmin } from "@/lib/api";
 import { formaterDate } from "@/lib/format";
@@ -179,7 +180,9 @@ export default function ProfilsPrestataires() {
               </motion.span>
             )}
             <div className="flex flex-wrap items-start justify-between gap-4">
-              <div>
+              <div className="flex items-start gap-4">
+                <Avatar nom={profil.nom} photo={profil.photo} taille="h-14 w-14 text-base" />
+                <div>
                 <h2 className="flex flex-wrap items-center gap-2 text-lg font-bold">
                   {profil.nom}
                   {profil.profilVerifie && (
@@ -191,10 +194,12 @@ export default function ProfilsPrestataires() {
                 <p className="mt-1 text-sm font-semibold text-ocean">
                   {profil.metiers.map((m) => LIBELLES_METIER[m]).join(" · ")}
                 </p>
+                {!profil.photo && <p className="mt-1 text-xs font-semibold text-amber-700">Photo manquante : vérification impossible</p>}
+                </div>
               </div>
               <button
                 onClick={() => changer(profil)}
-                disabled={occupe === profil.id}
+                disabled={occupe === profil.id || (!profil.profilVerifie && !profil.photo)}
                 className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold transition disabled:opacity-60 ${
                   profil.profilVerifie
                     ? "border border-line text-muted hover:border-red-300 hover:text-red-600"

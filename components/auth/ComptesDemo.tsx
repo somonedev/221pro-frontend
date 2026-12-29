@@ -2,6 +2,7 @@
 
 import { BadgeCheck, ShieldCheck, User, Wrench } from "lucide-react";
 import { useState } from "react";
+import Avatar from "@/components/profil/Avatar";
 import type { CompteDemo } from "@/lib/api";
 import { LIBELLES_METIER, METIERS, type Metier } from "@/lib/types";
 
@@ -29,13 +30,16 @@ export default function ComptesDemo({ comptes, desactive, onChoisir }: Props) {
         type="button"
         disabled={desactive}
         onClick={() => onChoisir(compte.email)}
-        className="w-full rounded-xl border border-line bg-white px-4 py-3 text-left transition hover:border-sky hover:shadow-md disabled:opacity-60"
+        className="flex h-full w-full items-center gap-3 rounded-xl border border-line bg-white px-3 py-3 text-left transition hover:border-sky hover:shadow-md disabled:opacity-60"
       >
+        <Avatar nom={compte.nom} photo={compte.photo} />
+        <span className="min-w-0">
         <span className="flex items-center gap-1.5 text-sm font-semibold">
           {compte.nom}
           {compte.verifie && <BadgeCheck className="h-4 w-4 shrink-0 text-ocean" aria-label="Profil vérifié" />}
         </span>
         <span className="block text-xs text-muted">{compte.quartier}</span>
+        </span>
       </button>
     </li>
   );

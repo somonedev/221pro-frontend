@@ -3,13 +3,14 @@
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { BadgeCheck, CheckCircle2, MapPin, Radar, RotateCcw, Star } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
+import Avatar from "@/components/profil/Avatar";
 import CarteRecherche from "@/components/espace/recherche/CarteRecherche";
 import Chronometre, { formaterDuree } from "@/components/espace/recherche/Chronometre";
 import CarteAcceptation from "@/components/espace/recherche/CarteAcceptation";
 import MessagesAttente from "@/components/espace/recherche/MessagesAttente";
 import { getNoteMoyenne, getPrestataires } from "@/lib/api";
 import { positionQuartier } from "@/lib/quartiers";
-import { classerResultats, initiales, type Resultat } from "@/lib/recherche";
+import { classerResultats, type Resultat } from "@/lib/recherche";
 import { LIBELLES_METIER, type Demande } from "@/lib/types";
 
 const DUREE_BALAYAGE = 2800; // ms avant le premier résultat
@@ -69,6 +70,7 @@ export default function SceneRecherche({ demande }: { demande: Demande }) {
       visibles.map((r) => ({
         id: r.prestataire.id,
         nom: r.prestataire.nom,
+        photo: r.prestataire.photo,
         quartier: r.prestataire.quartier,
         position: r.position,
         memeQuartier: r.memeQuartier,
@@ -91,7 +93,7 @@ export default function SceneRecherche({ demande }: { demande: Demande }) {
         : "En attente d'une acceptation";
 
   return (
-    <section ref={scene} className="scroll-mt-4 overflow-hidden rounded-3xl border border-line bg-white shadow-sm">
+    <section ref={scene} className="scroll-mt-36 overflow-hidden rounded-3xl border border-line bg-white shadow-sm">
       <div className={`flex flex-wrap items-center justify-between gap-4 p-5 text-white sm:p-6 ${accepte ? "bg-emerald-700" : "bg-navy"}`}>
         <div className="flex items-center gap-4" role="status">
           <span className="relative grid h-12 w-12 shrink-0 place-items-center">
@@ -156,9 +158,7 @@ export default function SceneRecherche({ demande }: { demande: Demande }) {
                 exit={{ opacity: 0 }}
                 className={`flex gap-3 rounded-2xl border p-3 ${memeQuartier ? "border-accent bg-accent/10" : "border-line"}`}
               >
-                <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-full text-sm font-bold text-white ${prestataire.profilVerifie ? "bg-ocean" : "bg-muted"}`}>
-                  {initiales(prestataire.nom)}
-                </span>
+                <Avatar nom={prestataire.nom} photo={prestataire.photo} fond={prestataire.profilVerifie ? "bg-ocean" : "bg-muted"} />
                 <div className="min-w-0 flex-1">
                   <p className="flex flex-wrap items-center gap-1.5 font-bold">
                     {prestataire.nom}

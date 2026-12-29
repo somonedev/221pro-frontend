@@ -9,6 +9,7 @@ import { initiales } from "@/lib/recherche";
 export interface PointCarte {
   id: string;
   nom: string;
+  photo?: string;
   quartier: string;
   position: Position | null;
   memeQuartier: boolean;
@@ -38,6 +39,17 @@ function element(classe: string, texte = ""): HTMLDivElement {
   div.className = classe;
   div.textContent = texte;
   return div;
+}
+
+// Le rond du marqueur : la photo si elle existe, sinon les initiales.
+function marqueur(classe: string, nom: string, photo?: string): HTMLDivElement {
+  if (!photo) return element(classe, initiales(nom));
+  const rond = element(`${classe} pin-photo`);
+  const image = document.createElement("img");
+  image.src = photo;
+  image.alt = "";
+  rond.append(image);
+  return rond;
 }
 
 export default function CarteRecherche({ centre, points, balayage, choisiId, onChoisir }: Props) {
@@ -115,7 +127,7 @@ export default function CarteRecherche({ centre, points, balayage, choisiId, onC
       ];
       L.marker(position, {
         icon: L.divIcon({
-          html: element(classes.join(" "), initiales(r.nom)),
+          html: marqueur(classes.join(" "), r.nom, r.photo),
           className: "",
           iconSize: [36, 36],
         }),

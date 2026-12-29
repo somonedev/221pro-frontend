@@ -21,6 +21,7 @@ interface Session {
 interface AuthContextValue extends Session {
   connecter: (email: string) => Promise<Utilisateur | null>;
   deconnecter: () => void;
+  actualiser: () => Promise<void>; // relit le compte (après un changement de photo…)
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -74,9 +75,25 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setSession({ utilisateur: null, pret: true });
   }, []);
 
+  const idCourant = session.utilisateur?.id;
+  const actualiser = useCallback(async () => {
+    if (!idCourant) return;
+    const utilisateur = await getMonCompte(idCourant);
+    if (utilisateur) setSession({ utilisateur, pret: true });
+  }, [idCourant]);
+
+  // Compte modifié dans un autre onglet (photo, vérification) : on le relit.
+  useEffect(() => {
+    function surChangement(evenement: StorageEvent) {
+      if (evenement.key?.endsWith(".utilisateurs")) void actualiser();
+    }
+    window.addEventListener("storage", surChangement);
+    return () => window.removeEventListener("storage", surChangement);
+  }, [actualiser]);
+
   const valeur = useMemo(
-    () => ({ ...session, connecter, deconnecter }),
-    [session, connecter, deconnecter],
+    () => ({ ...session, connecter, deconnecter, actualiser }),
+    [session, connecter, deconnecter, actualiser],
   );
 
   return <AuthContext.Provider value={valeur}>{children}</AuthContext.Provider>;

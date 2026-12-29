@@ -3,8 +3,9 @@
 import { motion, useReducedMotion } from "motion/react";
 import { BadgeCheck, Check, Copy, MapPin, Phone, Star } from "lucide-react";
 import { useEffect, useState } from "react";
+import Avatar from "@/components/profil/Avatar";
 import { getContactAutrePartie } from "@/lib/api";
-import { initiales, type Resultat } from "@/lib/recherche";
+import type { Resultat } from "@/lib/recherche";
 import type { Contact, Demande } from "@/lib/types";
 
 const CONFETTIS = Array.from({ length: 18 }, (_, i) => ({
@@ -61,9 +62,9 @@ export default function CarteAcceptation({ demande, resultat }: { demande: Deman
               transition={{ duration: 1.3, ease: "easeOut", delay: 0.15 }}
             />
           ))}
-        <span className="grid h-24 w-24 place-items-center rounded-full bg-linear-to-br from-sky to-ocean text-3xl font-extrabold text-white ring-4 ring-emerald-500 ring-offset-4">
-          {initiales(prestataire.nom)}
-        </span>
+        <div className="rounded-full ring-4 ring-emerald-500 ring-offset-4">
+          <Avatar nom={prestataire.nom} photo={prestataire.photo} taille="h-24 w-24 text-3xl" />
+        </div>
       </div>
 
       <p className="mt-5 flex items-center gap-1.5 text-xl font-extrabold">
