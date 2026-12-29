@@ -1,8 +1,9 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
-import { ArrowRight, Loader2 } from "lucide-react";
+import { ArrowRight, CheckCircle2, Loader2, ShieldCheck } from "lucide-react";
 import { useMoi } from "@/components/espace/GardeSession";
 import { getProfilPublic, getSignalements, traiterSignalement } from "@/lib/api";
 import { formaterDateHeure } from "@/lib/format";
@@ -33,6 +34,7 @@ export default function ListeSignalements() {
   const [version, setVersion] = useState(0);
   const [occupe, setOccupe] = useState<string | null>(null);
   const [erreur, setErreur] = useState<string | null>(null);
+  const [coche, setCoche] = useState<string | null>(null); // signalement qui se referme
 
   // Cette page est réservée aux administrateurs.
   useEffect(() => {
@@ -63,6 +65,9 @@ export default function ListeSignalements() {
       setErreur(resultat.erreur);
       return;
     }
+    setCoche(id);
+    await new Promise((r) => setTimeout(r, 900));
+    setCoche(null);
     setVersion((v) => v + 1);
   }
 
@@ -110,12 +115,35 @@ export default function ListeSignalements() {
         {donnees === null && <p className="text-muted">Chargement des signalements…</p>}
         {donnees !== null && affiches.length === 0 && (
           <div className="rounded-3xl border border-dashed border-line bg-white p-10 text-center text-muted">
-            {onglet === "ouverts" ? "Aucun signalement ouvert." : "Aucun signalement traité."}
+            {onglet === "ouverts" ? (
+              <motion.div initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}>
+                <ShieldCheck className="mx-auto h-14 w-14 text-emerald-500" />
+                <p className="mt-3 text-lg font-extrabold text-navy">Tout est traité</p>
+                <p>Aucun signalement n&apos;attend votre attention.</p>
+              </motion.div>
+            ) : (
+              "Aucun signalement traité."
+            )}
           </div>
         )}
 
+        <AnimatePresence initial={false}>
         {affiches.map((signalement) => (
-          <article key={signalement.id} className="rounded-3xl border border-line bg-white p-6">
+          <motion.article
+            key={signalement.id}
+            layout
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.9, height: 0, paddingTop: 0, paddingBottom: 0 }}
+            className="relative overflow-hidden rounded-3xl border border-line bg-white p-6"
+          >
+            {coche === signalement.id && (
+              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="absolute inset-0 z-10 grid place-items-center bg-emerald-50/95">
+                <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring" }} className="flex items-center gap-3 text-lg font-extrabold text-emerald-700">
+                  <CheckCircle2 className="h-10 w-10" /> Traité
+                </motion.span>
+              </motion.div>
+            )}
             <div className="flex flex-wrap items-start justify-between gap-4">
               <p className="flex flex-wrap items-center gap-2">
                 <Personne profil={donnees?.profils.get(signalement.auteurId)} />
@@ -146,8 +174,9 @@ export default function ListeSignalements() {
                 </button>
               )}
             </div>
-          </article>
+          </motion.article>
         ))}
+        </AnimatePresence>
       </div>
     </div>
   );

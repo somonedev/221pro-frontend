@@ -12,7 +12,7 @@ export interface PointCarte {
   quartier: string;
   position: Position | null;
   memeQuartier: boolean;
-  ton: "verifie" | "neutre" | "urgent";
+  ton: "verifie" | "neutre" | "urgent" | "attente" | "terminee";
 }
 
 interface Props {
@@ -20,6 +20,7 @@ interface Props {
   points: PointCarte[]; // seulement ceux déjà « trouvés »
   balayage: boolean;
   choisiId: string | null; // point mis à l'honneur (acceptation)
+  onChoisir?: (id: string) => void; // clic sur un marqueur
 }
 
 // Plusieurs personnes d'un même quartier : on les répartit en couronne pour qu'elles
@@ -39,10 +40,14 @@ function element(classe: string, texte = ""): HTMLDivElement {
   return div;
 }
 
-export default function CarteRecherche({ centre, points, balayage, choisiId }: Props) {
+export default function CarteRecherche({ centre, points, balayage, choisiId, onChoisir }: Props) {
   const conteneur = useRef<HTMLDivElement>(null);
   const carte = useRef<{ L: typeof Leaflet; map: Leaflet.Map; marqueurs: Leaflet.LayerGroup } | null>(null);
   const [prete, setPrete] = useState(false);
+  const clic = useRef(onChoisir);
+  useEffect(() => {
+    clic.current = onChoisir;
+  }, [onChoisir]);
   const [lat, lon] = centre ?? CENTRE_DAKAR;
   const connu = centre !== null;
 
@@ -102,6 +107,8 @@ export default function CarteRecherche({ centre, points, balayage, choisiId }: P
         "pin",
         r.ton === "verifie" ? "pin-verifie" : "",
         r.ton === "urgent" ? "pin-urgent" : "",
+        r.ton === "attente" ? "pin-attente" : "",
+        r.ton === "terminee" ? "pin-terminee" : "",
         r.memeQuartier ? "pin-proche" : "",
         choisiId === r.id ? "pin-choisi" : "",
         choisiId && choisiId !== r.id ? "pin-efface" : "",
@@ -115,6 +122,7 @@ export default function CarteRecherche({ centre, points, balayage, choisiId }: P
         zIndexOffset: (choisiId === r.id ? 3000 : 0) + (r.ton !== "neutre" ? 1000 : 0),
       })
         .bindTooltip(element("", `${r.nom} · ${r.quartier}`), { direction: "top", offset: [0, -18] })
+        .on("click", () => clic.current?.(r.id))
         .addTo(marqueurs);
     }
 

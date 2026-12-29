@@ -104,3 +104,13 @@ body {
   .barre-attente { animation: none; }
 }
 .pin-urgent { background: #dc2626; }
+.pin-attente { background: #f59e0b; }
+.pin-terminee { background: #047857; }
+.pin-urgent { animation: apparition 0.4s ease-out, alerte 1.4s ease-out 0.4s infinite; }
+@keyframes alerte {
+  from { box-shadow: 0 0 0 0 rgb(220 38 38 / 0.7); }
+  to { box-shadow: 0 0 0 16px rgb(220 38 38 / 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pin-urgent { animation: none; }
+}
