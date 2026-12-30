@@ -1,3 +1,4 @@
+<p align="center"><img src="docs/logo.png" alt="Logo AllôPro" width="96"></p>
 <h1 align="center">AllôPro</h1>
 <p align="center"><b>Le bon professionnel, près de chez vous.</b><br>Mise en relation et suivi des services locaux au Sénégal.</p>
 <p align="center">
@@ -53,7 +54,7 @@ Sur la page **Connexion**, un clic sur un compte de démonstration suffit, sans 
 |---|---|
 | Client | Fatou Sow |
 | Prestataire (plomberie) | Ibrahima Sarr |
-| Administrateur | Administration AlloPro |
+| Administrateur | Administration AllôPro |
 
 1. **Fatou** publie une demande de plomberie et regarde la recherche.
 2. **Ibrahima** l'accepte depuis son espace.
@@ -91,6 +92,12 @@ lib/          API simulée, règles métier, types et données de démonstration
 public/       Photos d'illustration et portraits dessinés
 scripts/      Vérification des données
 ```
+
+## Partage et référencement
+
+Image d'aperçu pour les liens partagés, titres et descriptions par page, plan du site, `robots.txt` et données structurées. Les espaces connectés sont masqués des moteurs de recherche.
+
+Sur Vercel, l'adresse publique est détectée automatiquement. Avec un nom de domaine personnel, la définir dans la variable `NEXT_PUBLIC_SITE_URL`.
 
 ## Limites et suite
 
