@@ -9,8 +9,8 @@ import { useAuth } from "@/components/AuthProvider";
 const links = [
   { href: "#comment-ca-marche", label: "Comment ça marche" },
   { href: "#metiers", label: "Métiers" },
-  { href: "#garanties", label: "Garanties" },
   { href: "#pour-qui", label: "Pour qui ?" },
+  { href: "#garanties", label: "Garanties" },
 ];
 
 export default function Navbar() {
