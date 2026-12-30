@@ -148,6 +148,7 @@ body {
 @keyframes tourne { to { rotate: 360deg; } }
 .alerte-urgence { animation: alerte 1.4s ease-out infinite; }
 .bouton-pret::after {
+  pointer-events: none;
   content: "";
   position: absolute;
   inset: 0;
@@ -157,7 +158,8 @@ body {
 @keyframes reflet { from { translate: -100% 0; } to { translate: 100% 0; } }
 @media (prefers-reduced-motion: reduce) {
   .particules { display: none; }
-  .alerte-urgence, .bouton-pret::after { animation: none; }
+  .alerte-urgence { animation: none; }
+  .bouton-pret::after { content: none; }
 }
 
 /* ---------- La carte aux couleurs d'AlloPro ---------- */
