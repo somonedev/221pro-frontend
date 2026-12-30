@@ -52,6 +52,33 @@ function marqueur(classe: string, nom: string, photo?: string): HTMLDivElement {
   return rond;
 }
 
+// Filtre qui recolore le fond de carte aux couleurs d'AlloPro. Il lit le canal rouge des
+// tuiles : la mer (rouge faible) et la terre (rouge fort) y sont bien séparées, puis chaque
+// niveau reçoit une couleur, du bleu nuit (les noms) au blanc (les routes).
+const PALETTE = ["0b1630", "14243f", "243b5a", "315a85", "5580ad", "8db3dd", "a6c6e8", "e6edf7", "ffffff"];
+
+function installerTeinte() {
+  if (document.getElementById("teinte-allopro")) return;
+  // Un seul exemplaire, directement dans <body> : il reste actif quelle que soit la page affichée.
+  const ns = "http://www.w3.org/2000/svg";
+  const creer = (nom: string, attributs: Record<string, string>) => {
+    const e = document.createElementNS(ns, nom);
+    for (const [cle, valeur] of Object.entries(attributs)) e.setAttribute(cle, valeur);
+    return e;
+  };
+  const svg = creer("svg", { width: "0", height: "0", "aria-hidden": "true", style: "position:absolute" });
+  const filtre = creer("filter", { id: "teinte-allopro", "color-interpolation-filters": "sRGB" });
+  filtre.append(creer("feColorMatrix", { type: "matrix", values: "1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 1 0" }));
+  const transfert = creer("feComponentTransfer", {});
+  ["feFuncR", "feFuncG", "feFuncB"].forEach((nom, canal) => {
+    const niveaux = PALETTE.map((c) => parseInt(c.slice(canal * 2, canal * 2 + 2), 16) / 255);
+    transfert.append(creer(nom, { type: "table", tableValues: niveaux.join(" ") }));
+  });
+  filtre.append(transfert);
+  svg.append(filtre);
+  document.body.append(svg);
+}
+
 export default function CarteRecherche({ centre, points, balayage, choisiId, onChoisir }: Props) {
   const conteneur = useRef<HTMLDivElement>(null);
   const carte = useRef<{ L: typeof Leaflet; map: Leaflet.Map; marqueurs: Leaflet.LayerGroup } | null>(null);
@@ -69,6 +96,7 @@ export default function CarteRecherche({ centre, points, balayage, choisiId, onC
     async function creer() {
       const L = await import("leaflet");
       if (annule || !conteneur.current) return;
+      installerTeinte();
       const map = L.map(conteneur.current, { scrollWheelZoom: false }).setView([lat, lon], 13);
       L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
         maxZoom: 19,
