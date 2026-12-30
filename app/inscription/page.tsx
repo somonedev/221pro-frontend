@@ -5,7 +5,10 @@ import AuthShell from "@/components/auth/AuthShell";
 import FormulaireInscription from "@/components/auth/FormulaireInscription";
 
 export const metadata: Metadata = {
-  title: "Créer un compte · AllôPro",
+  title: "Créer un compte",
+  description:
+    "Créez votre compte AllôPro : trouvez un professionnel à Dakar, ou proposez vos services en plomberie, électricité, climatisation ou réparation.",
+  alternates: { canonical: "/inscription" },
 };
 
 export default function PageInscription() {

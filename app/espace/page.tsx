@@ -3,7 +3,7 @@ import GardeSession from "@/components/espace/GardeSession";
 import TableauDeBord from "@/components/espace/TableauDeBord";
 
 export const metadata: Metadata = {
-  title: "Mon espace · AllôPro",
+  title: "Mon espace",
 };
 
 export default function PageEspace() {

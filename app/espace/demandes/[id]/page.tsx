@@ -4,7 +4,7 @@ import DetailDemande from "@/components/espace/DetailDemande";
 import GardeSession from "@/components/espace/GardeSession";
 
 export const metadata: Metadata = {
-  title: "Demande · AllôPro",
+  title: "Demande",
 };
 
 async function ContenuDemande({ params }: { params: Promise<{ id: string }> }) {

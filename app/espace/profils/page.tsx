@@ -3,7 +3,7 @@ import GardeSession from "@/components/espace/GardeSession";
 import ProfilsPrestataires from "@/components/espace/ProfilsPrestataires";
 
 export const metadata: Metadata = {
-  title: "Profils prestataires · AllôPro",
+  title: "Profils prestataires",
 };
 
 export default function PageProfils() {

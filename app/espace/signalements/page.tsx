@@ -3,7 +3,7 @@ import GardeSession from "@/components/espace/GardeSession";
 import ListeSignalements from "@/components/espace/ListeSignalements";
 
 export const metadata: Metadata = {
-  title: "Signalements · AllôPro",
+  title: "Signalements",
 };
 
 export default function PageSignalements() {

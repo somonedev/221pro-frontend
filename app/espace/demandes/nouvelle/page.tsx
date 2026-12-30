@@ -3,7 +3,7 @@ import FormulaireDemande from "@/components/espace/FormulaireDemande";
 import GardeSession from "@/components/espace/GardeSession";
 
 export const metadata: Metadata = {
-  title: "Nouvelle demande · AllôPro",
+  title: "Nouvelle demande",
 };
 
 export default function PageNouvelleDemande() {

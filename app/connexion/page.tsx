@@ -5,7 +5,9 @@ import FormulaireConnexion from "@/components/auth/FormulaireConnexion";
 import { getComptesDemo } from "@/lib/api";
 
 export const metadata: Metadata = {
-  title: "Connexion · AllôPro",
+  title: "Connexion",
+  description: "Connectez-vous à AllôPro pour suivre vos demandes et vos missions.",
+  alternates: { canonical: "/connexion" },
 };
 
 export default function PageConnexion() {

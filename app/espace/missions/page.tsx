@@ -3,7 +3,7 @@ import GardeSession from "@/components/espace/GardeSession";
 import MesMissions from "@/components/espace/MesMissions";
 
 export const metadata: Metadata = {
-  title: "Mes missions · AllôPro",
+  title: "Mes missions",
 };
 
 export default function PageMissions() {
