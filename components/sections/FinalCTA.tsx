@@ -19,7 +19,7 @@ export default function FinalCTA() {
             </h2>
             <p className="mx-auto mt-5 max-w-xl text-lg text-white/70">
               Que vous cherchiez un professionnel ou que vous souhaitiez
-              développer votre activité, AlloPro est fait pour vous.
+              développer votre activité, AllôPro est fait pour vous.
             </p>
 
             <div className="mt-9 flex flex-wrap justify-center gap-4">

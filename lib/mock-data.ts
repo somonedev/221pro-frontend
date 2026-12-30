@@ -35,7 +35,7 @@ const comptes: Utilisateur[] = [
   {
     id: "usr-admin-1",
     role: "admin",
-    nom: "Administration AlloPro",
+    nom: "Administration AllôPro",
     email: "admin@exemple.sn",
     telephone: "+221 77 000 00 00",
     quartier: "Plateau",

@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Suspense, useEffect } from "react";
-import { ClipboardList, Flag, Hammer, Inbox, LayoutDashboard, LogOut, PhoneCall, PlusCircle, RotateCcw, UserCheck } from "lucide-react";
+import { ClipboardList, Flag, Hammer, Inbox, LayoutDashboard, LogOut, PlusCircle, RotateCcw, UserCheck } from "lucide-react";
 import { useAuth } from "@/components/AuthProvider";
 import { BoutonPhoto, PhotoProfilProvider } from "@/components/profil/PhotoProfil";
 import { reinitialiserDonneesDemo } from "@/lib/api";
 import { LIBELLES_ROLE, type Role } from "@/lib/types";
+import MarqueAlloPro from "@/components/ui/MarqueAlloPro";
 
 const LIENS: Record<Role, { href: string; libelle: string; icone: typeof ClipboardList }[]> = {
   client: [
@@ -85,9 +86,7 @@ export default function EspaceShell({ children }: { children: React.ReactNode })
       <header className="sticky top-0 z-30 border-b border-line bg-white/95 shadow-sm backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-3">
           <Link href="/" className="flex items-center gap-2.5 text-lg font-extrabold text-navy">
-            <span className="grid h-9 w-9 place-items-center rounded-xl bg-linear-to-br from-sky to-ocean text-white">
-              <PhoneCall className="h-5 w-5" />
-            </span>
+            <MarqueAlloPro />
             <span>
               Allô<span className="text-ocean">Pro</span>
             </span>

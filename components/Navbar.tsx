@@ -3,14 +3,15 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Menu, PhoneCall, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useAuth } from "@/components/AuthProvider";
+import MarqueAlloPro from "@/components/ui/MarqueAlloPro";
 
 const links = [
   { href: "#comment-ca-marche", label: "Comment ça marche" },
   { href: "#metiers", label: "Métiers" },
-  { href: "#pour-qui", label: "Pour qui ?" },
   { href: "#garanties", label: "Garanties" },
+  { href: "#pour-qui", label: "Pour qui ?" },
 ];
 
 export default function Navbar() {
@@ -39,9 +40,7 @@ export default function Navbar() {
           href="/"
           className="flex items-center gap-2.5 text-xl font-extrabold text-white"
         >
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-linear-to-br from-sky to-ocean">
-            <PhoneCall className="h-5 w-5" />
-          </span>
+          <MarqueAlloPro />
           <span>
             Allô<span className="text-sky">Pro</span>
           </span>

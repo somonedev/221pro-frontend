@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { PhoneCall } from "lucide-react";
+import MarqueAlloPro from "@/components/ui/MarqueAlloPro";
 
 const links = [
   { href: "/#comment-ca-marche", label: "Comment ça marche" },
@@ -14,9 +14,7 @@ export default function Footer() {
       <div className="mx-auto grid max-w-7xl gap-10 px-6 py-14 md:grid-cols-3">
         <div>
           <Link href="/" className="flex items-center gap-2.5 text-xl font-extrabold">
-            <span className="grid h-9 w-9 place-items-center rounded-xl bg-linear-to-br from-sky to-ocean">
-              <PhoneCall className="h-5 w-5" />
-            </span>
+            <MarqueAlloPro />
             <span>
               Allô<span className="text-sky">Pro</span>
             </span>
