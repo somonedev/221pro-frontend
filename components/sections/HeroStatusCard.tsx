@@ -1,12 +1,20 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { MapPin, Star, Wrench } from "lucide-react";
+import { MapPin, Star } from "lucide-react";
+import { THEMES } from "@/components/espace/demande/themes";
+import { LIBELLES_METIER, type Metier } from "@/lib/types";
 
-const steps = [
-  { status: "En attente", label: "Demande publiée", detail: "Fuite signalée depuis Dakar" },
-  { status: "Acceptée", label: "Prise en charge", detail: "Un plombier disponible accepte" },
+const pannes: Record<Metier, { titre: string; signale: string; pro: string }> = {
+  plomberie: { titre: "Fuite d'eau urgente", signale: "Fuite signalée depuis Dakar", pro: "Un plombier" },
+  electricite: { titre: "Panne de courant", signale: "Coupure signalée depuis Dakar", pro: "Un électricien" },
+  climatisation: { titre: "Climatiseur en panne", signale: "Panne signalée depuis Dakar", pro: "Un frigoriste" },
+  reparation: { titre: "Machine à laver bloquée", signale: "Panne signalée depuis Dakar", pro: "Un réparateur" },
+};
+
+const etapes = (metier: Metier) => [
+  { status: "En attente", label: "Demande publiée", detail: pannes[metier].signale },
+  { status: "Acceptée", label: "Prise en charge", detail: `${pannes[metier].pro} disponible accepte` },
   { status: "En cours", label: "Intervention", detail: "Le technicien est sur place" },
   { status: "Terminée", label: "Clôture & avis", detail: "Mission validée, avis vérifié" },
 ];
@@ -18,29 +26,23 @@ const badgeStyles = [
   "bg-emerald-400/15 text-emerald-300",
 ];
 
-export default function HeroStatusCard() {
-  const [active, setActive] = useState(0);
-
-  useEffect(() => {
-    const id = setInterval(() => {
-      setActive((i) => (i + 1) % steps.length);
-    }, 2600);
-    return () => clearInterval(id);
-  }, []);
-
+// Le métier et l'étape viennent du haut de page, pour que la carte suive le titre.
+export default function HeroStatusCard({ metier, active }: { metier: Metier; active: number }) {
+  const steps = etapes(metier);
   const step = steps[active];
+  const Icone = THEMES[metier].icone;
 
   return (
     <div className="relative rounded-2xl border border-white/10 bg-navy/90 p-5 text-white shadow-2xl backdrop-blur-xl">
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <span className="grid h-10 w-10 place-items-center rounded-xl bg-ocean/60">
-            <Wrench className="h-5 w-5 text-sky" />
+            <Icone className="h-5 w-5 text-sky" />
           </span>
           <div>
-            <p className="text-sm font-bold">Fuite d&apos;eau urgente</p>
+            <p className="text-sm font-bold">{pannes[metier].titre}</p>
             <p className="flex items-center gap-1 text-xs text-white/60">
-              <MapPin className="h-3 w-3" /> Plomberie · Dakar
+              <MapPin className="h-3 w-3" /> {LIBELLES_METIER[metier]} · Dakar
             </p>
           </div>
         </div>
@@ -74,7 +76,7 @@ export default function HeroStatusCard() {
       <div className="mt-4 min-h-[2.75rem]">
         <AnimatePresence mode="wait">
           <motion.div
-            key={active}
+            key={`${metier}-${active}`}
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}

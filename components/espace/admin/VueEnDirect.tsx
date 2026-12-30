@@ -22,12 +22,12 @@ const LEGENDE = [
 ];
 
 const ICONES = {
-  publication: [ClipboardList, "bg-amber-100 text-amber-700"],
-  acceptation: [Handshake, "bg-sky/20 text-ocean"],
-  intervention: [Wrench, "bg-sky/20 text-ocean"],
-  cloture: [CheckCircle2, "bg-emerald-100 text-emerald-700"],
-  avis: [Star, "bg-accent/20 text-amber-700"],
-  signalement: [Flag, "bg-red-50 text-red-600"],
+  publication: [ClipboardList, "bg-amber-100 text-amber-700", "Publication"],
+  acceptation: [Handshake, "bg-sky/20 text-ocean", "Acceptation"],
+  intervention: [Wrench, "bg-sky/20 text-ocean", "Intervention"],
+  cloture: [CheckCircle2, "bg-emerald-100 text-emerald-700", "Mission terminée"],
+  avis: [Star, "bg-accent/20 text-amber-700", "Avis"],
+  signalement: [Flag, "bg-red-50 text-red-600", "Signalement"],
 } as const;
 
 interface Evenement {
@@ -184,19 +184,30 @@ export default function VueEnDirect({ adminId, demandes }: { adminId: string; de
 
         <div className="border-t border-line lg:border-l lg:border-t-0">
           <p className="border-b border-line px-5 py-4 font-extrabold">Activité récente</p>
-          <ul className="max-h-120 space-y-1 overflow-y-auto p-3">
+          {/* Légende des pastilles : elle reste visible pendant que la liste défile. */}
+          <ul aria-label="Légende des activités" className="grid grid-cols-2 gap-x-3 gap-y-2 border-b border-line px-5 py-3 text-xs font-medium text-muted sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-[auto_auto_auto] xl:justify-between">
+            {Object.values(ICONES).map(([Icone, couleur, libelle]) => (
+              <li key={libelle} className="flex items-center gap-2">
+                <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-full ${couleur}`} aria-hidden>
+                  <Icone className="h-3.5 w-3.5" />
+                </span>
+                {libelle}
+              </li>
+            ))}
+          </ul>
+          <ul className="max-h-98 space-y-1 overflow-y-auto p-3">
             <AnimatePresence initial={false}>
               {evenements.map((e) => {
-                const [Icone, couleur] = ICONES[e.type];
+                const [Icone, couleur, libelle] = ICONES[e.type];
                 return (
                   <motion.li key={e.id} layout initial={{ opacity: 0, y: -16, backgroundColor: "#fde68a" }} animate={{ opacity: 1, y: 0, backgroundColor: "#ffffff" }} transition={{ backgroundColor: { duration: 2.5 } }} className="rounded-2xl">
                     <Link href={e.lien} className="flex gap-3 rounded-2xl p-2 transition hover:bg-mist">
                       {/* La photo de la personne, avec en pastille le type d'action. */}
                       <span className="relative h-11 w-11 shrink-0">
                         <Avatar nom={infos?.noms[e.acteur] ?? "?"} photo={infos?.photos[e.acteur]} />
-                        <span className="absolute -bottom-1 -right-1 rounded-full bg-white p-0.5">
+                        <span title={libelle} className="absolute -bottom-1 -right-1 rounded-full bg-white p-0.5">
                           <span className={`grid h-5 w-5 place-items-center rounded-full ${couleur}`}>
-                            <Icone className="h-3 w-3" />
+                            <Icone className="h-3 w-3" aria-label={libelle} />
                           </span>
                         </span>
                       </span>

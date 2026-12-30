@@ -1,11 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { motion, type Variants } from "motion/react";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion, type Variants } from "motion/react";
 import { ArrowRight, BadgeCheck, ClipboardList, ShieldCheck } from "lucide-react";
 import HeroStatusCard from "./HeroStatusCard";
 import Photo from "@/components/ui/Photo";
+import { METIERS } from "@/lib/types";
 
+
+const professionnels = ["plombier", "électricien", "frigoriste", "réparateur"]; // même ordre que METIERS
 
 const container: Variants = {
   hidden: {},
@@ -24,6 +28,16 @@ const trust = [
 ];
 
 export default function Hero() {
+  // Un « tic » toutes les 1,8 s : quatre étapes par métier, puis on passe au métier suivant.
+  const [tic, setTic] = useState(0);
+  const calme = useReducedMotion();
+  useEffect(() => {
+    if (calme) return;
+    const id = setInterval(() => setTic((t) => t + 1), 1800);
+    return () => clearInterval(id);
+  }, [calme]);
+  const index = Math.floor(tic / 4) % METIERS.length;
+
   return (
     <section className="relative isolate overflow-hidden bg-navy pb-16 pt-20 text-white sm:pt-24 lg:pt-28">
       {/* Décor : cercles concentriques, clin d'œil à la présentation */}
@@ -63,8 +77,25 @@ export default function Hero() {
             variants={item}
             className="mt-5 sm:mt-6 text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl lg:text-[3.25rem]"
           >
-            Le bon professionnel,
-            <span className="block bg-linear-to-r from-sky to-white bg-clip-text text-transparent">
+            <span className="sr-only">Le bon professionnel, près de chez vous.</span>
+            <span aria-hidden className="block">
+              Le bon{" "}
+              <span className="relative inline-block overflow-hidden pb-1 align-bottom text-accent">
+                <AnimatePresence mode="popLayout" initial={false}>
+                  <motion.span
+                    key={index}
+                    initial={{ y: "100%", opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    exit={{ y: "-100%", opacity: 0 }}
+                    transition={{ type: "spring", stiffness: 220, damping: 24 }}
+                    className="inline-block"
+                  >
+                    {professionnels[index]},
+                  </motion.span>
+                </AnimatePresence>
+              </span>
+            </span>
+            <span aria-hidden className="block bg-linear-to-r from-sky to-white bg-clip-text text-transparent">
             près de chez vous.
             </span>
           </motion.h1>
@@ -134,7 +165,7 @@ export default function Hero() {
          </motion.div>
 
          <div className="absolute -bottom-8 left-4 right-4 sm:-left-8 sm:right-auto sm:w-90">
-           <HeroStatusCard />
+           <HeroStatusCard metier={METIERS[index]} active={tic % 4} />
         </div>
         </motion.div>
       </div>
