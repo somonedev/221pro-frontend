@@ -1,5 +1,5 @@
-<p align="center"><img src="docs/logo.png" alt="Logo AllôPro" width="96"></p>
-<h1 align="center">AllôPro</h1>
+<p align="center"><img src="docs/logo.png" alt="Logo 221Pro" width="96"></p>
+<h1 align="center">221Pro</h1>
 <p align="center"><b>Le bon professionnel, près de chez vous.</b><br>Mise en relation et suivi des services locaux au Sénégal.</p>
 <p align="center">
   <img alt="Next.js 16" src="https://img.shields.io/badge/Next.js-16-000000">
@@ -15,7 +15,7 @@
 
 À Dakar, trouver un artisan fiable passe surtout par le bouche-à-oreille : pas de suivi, pas d'historique, peu de visibilité pour les prestataires.
 
-**AllôPro** donne un cadre simple aux deux côtés : le client publie son besoin, un prestataire l'accepte, la mission suit des statuts clairs et se termine par un avis vérifié.
+**221Pro** donne un cadre simple aux deux côtés : le client publie son besoin, un prestataire l'accepte, la mission suit des statuts clairs et se termine par un avis vérifié.
 
 `En attente` → `Acceptée` → `En cours` → `Terminée` → `Avis`
 
@@ -24,7 +24,7 @@ Métiers du périmètre pilote : plomberie, électricité, climatisation, répar
 ## Aperçu
 
 ### Page d'accueil
-![Avant et avec AllôPro](docs/avant-apres.png)
+![Avant et avec 221Pro](docs/avant-apres.png)
 
 ### Espace client
 ![Nouvelle demande](docs/client-demande.png)
@@ -54,7 +54,7 @@ Sur la page **Connexion**, un clic sur un compte de démonstration suffit, sans 
 |---|---|
 | Client | Fatou Sow |
 | Prestataire (plomberie) | Ibrahima Sarr |
-| Administrateur | Administration AllôPro |
+| Administrateur | Administration 221Pro |
 
 1. **Fatou** publie une demande de plomberie et regarde la recherche.
 2. **Ibrahima** l'accepte depuis son espace.
