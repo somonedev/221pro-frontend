@@ -38,7 +38,7 @@ function attendre(): Promise<void> {
 // la collection complète est enregistrée et devient la référence.
 // Si tu changes mock-data.ts, augmente le numéro de version pour repartir de zéro.
 
-const PREFIXE = "allopro.v5.";
+const PREFIXE = "221pro.v1.";
 
 function lireCollection<T>(nom: string, depart: T[]): T[] {
   if (typeof window === "undefined") return depart;
@@ -70,7 +70,7 @@ export function reinitialiserDonneesDemo(): void {
     const aSupprimer: string[] = [];
     for (let i = 0; i < window.localStorage.length; i++) {
       const cle = window.localStorage.key(i);
-      if (cle && cle.startsWith("allopro.")) aSupprimer.push(cle);
+      if (cle && cle.startsWith("221pro.")) aSupprimer.push(cle);
     }
     aSupprimer.forEach((cle) => window.localStorage.removeItem(cle));
   } catch {

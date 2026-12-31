@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft, BadgeCheck, ClipboardList, ShieldCheck } from "lucide-react";
 import Photo from "@/components/ui/Photo";
-import MarqueAlloPro from "@/components/ui/MarqueAlloPro";
+import Marque221Pro from "@/components/ui/Marque221Pro";
 
 const atouts = [
   { icon: ShieldCheck, label: "Profils vérifiés" },
@@ -15,9 +15,9 @@ function Logo({ clair = false }: { clair?: boolean }) {
       href="/"
       className={`flex items-center gap-2.5 text-xl font-extrabold ${clair ? "text-white" : "text-navy"}`}
     >
-      <MarqueAlloPro />
+      <Marque221Pro />
       <span>
-        Allô<span className={clair ? "text-sky" : "text-ocean"}>Pro</span>
+        221<span className={clair ? "text-sky" : "text-ocean"}>Pro</span>
       </span>
     </Link>
   );

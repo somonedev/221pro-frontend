@@ -79,7 +79,7 @@ export default function Problem() {
                     className={`absolute inset-0 rounded-full ${valeur ? "bg-emerald-700" : "bg-navy"}`}
                   />
                 )}
-                <span className="relative">{valeur ? "Avec AllôPro" : "Aujourd'hui"}</span>
+                <span className="relative">{valeur ? "Avec 221Pro" : "Aujourd'hui"}</span>
               </button>
             ))}
           </div>

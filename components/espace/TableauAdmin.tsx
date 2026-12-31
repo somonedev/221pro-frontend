@@ -56,7 +56,7 @@ export default function TableauAdmin() {
   // Mise à jour en direct quand un autre onglet modifie les données.
   useEffect(() => {
     function surChangement(evenement: StorageEvent) {
-      if (evenement.key?.startsWith("allopro.v")) setVersion((v) => v + 1);
+      if (evenement.key?.startsWith("221pro.v")) setVersion((v) => v + 1);
     }
     window.addEventListener("storage", surChangement);
     return () => window.removeEventListener("storage", surChangement);

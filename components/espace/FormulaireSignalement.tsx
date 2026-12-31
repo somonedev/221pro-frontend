@@ -49,7 +49,7 @@ export default function FormulaireSignalement({ auteurId, cible }: Props) {
     return (
       <p className="flex items-start gap-2 text-sm text-emerald-700" role="status">
         <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
-        Merci, votre signalement a été transmis à l&apos;équipe AllôPro.
+        Merci, votre signalement a été transmis à l&apos;équipe 221Pro.
       </p>
     );
   }

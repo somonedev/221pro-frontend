@@ -11,7 +11,7 @@ import {
 import { getMonCompte, seConnecter } from "@/lib/api";
 import type { Utilisateur } from "@/lib/types";
 
-const CLE_SESSION = "allopro.session";
+const CLE_SESSION = "221pro.session";
 
 interface Session {
   utilisateur: Utilisateur | null;

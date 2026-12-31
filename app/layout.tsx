@@ -12,7 +12,7 @@ const jakarta = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL(URL_SITE),
-  // Chaque page donne un titre court ; « · AllôPro » est ajouté automatiquement.
+  // Chaque page donne un titre court ; « · 221Pro » est ajouté automatiquement.
   title: { default: TITRE_ACCUEIL, template: `%s · ${NOM_SITE}` },
   description: DESCRIPTION_SITE,
   applicationName: NOM_SITE,

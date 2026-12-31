@@ -35,7 +35,7 @@ export default function TableauPrestataire({ moi }: { moi: MoiPrestataire }) {
   // Un client publie dans un autre onglet : la nouvelle demande arrive en direct.
   useEffect(() => {
     function surChangement(evenement: StorageEvent) {
-      if (evenement.key?.startsWith("allopro.v")) setVersion((v) => v + 1);
+      if (evenement.key?.startsWith("221pro.v")) setVersion((v) => v + 1);
     }
     window.addEventListener("storage", surChangement);
     return () => window.removeEventListener("storage", surChangement);

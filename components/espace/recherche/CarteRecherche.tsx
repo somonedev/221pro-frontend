@@ -52,13 +52,13 @@ function marqueur(classe: string, nom: string, photo?: string): HTMLDivElement {
   return rond;
 }
 
-// Filtre qui recolore le fond de carte aux couleurs d'AlloPro. Il lit le canal rouge des
+// Filtre qui recolore le fond de carte aux couleurs d'221Pro. Il lit le canal rouge des
 // tuiles : la mer (rouge faible) et la terre (rouge fort) y sont bien séparées, puis chaque
 // niveau reçoit une couleur, du bleu nuit (les noms) au blanc (les routes).
 const PALETTE = ["0b1630", "14243f", "243b5a", "315a85", "5580ad", "8db3dd", "a6c6e8", "e6edf7", "ffffff"];
 
 function installerTeinte() {
-  if (document.getElementById("teinte-allopro")) return;
+  if (document.getElementById("teinte-pro")) return;
   // Un seul exemplaire, directement dans <body> : il reste actif quelle que soit la page affichée.
   const ns = "http://www.w3.org/2000/svg";
   const creer = (nom: string, attributs: Record<string, string>) => {
@@ -67,7 +67,7 @@ function installerTeinte() {
     return e;
   };
   const svg = creer("svg", { width: "0", height: "0", "aria-hidden": "true", style: "position:absolute" });
-  const filtre = creer("filter", { id: "teinte-allopro", "color-interpolation-filters": "sRGB" });
+  const filtre = creer("filter", { id: "teinte-pro", "color-interpolation-filters": "sRGB" });
   filtre.append(creer("feColorMatrix", { type: "matrix", values: "1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 1 0" }));
   const transfert = creer("feComponentTransfer", {});
   ["feFuncR", "feFuncG", "feFuncB"].forEach((nom, canal) => {
@@ -172,7 +172,7 @@ export default function CarteRecherche({ centre, points, balayage, choisiId, onC
   }, [prete, points, choisiId, lat, lon]);
 
   return (
-    <div className="carte-allopro relative isolate">
+    <div className="carte-pro relative isolate">
       <div
         ref={conteneur}
         role="region"
@@ -180,7 +180,7 @@ export default function CarteRecherche({ centre, points, balayage, choisiId, onC
         className="h-80 w-full bg-mist sm:h-[28rem]"
       />
       <p className="pointer-events-none absolute right-3 top-3 z-[1000] inline-flex items-center gap-2 rounded-full bg-navy/90 px-3 py-1.5 text-xs font-bold text-white shadow-lg">
-        <span className="h-2 w-2 rounded-full bg-accent" /> AllôPro · Dakar
+        <span className="h-2 w-2 rounded-full bg-accent" /> 221Pro · Dakar
       </p>
     </div>
   );

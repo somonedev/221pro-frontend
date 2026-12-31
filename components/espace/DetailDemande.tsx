@@ -80,7 +80,7 @@ export default function DetailDemande({ id }: { id: string }) {
   // accepte, par exemple), le navigateur envoie l'événement « storage » et on recharge.
   useEffect(() => {
     function surChangement(evenement: StorageEvent) {
-      if (evenement.key?.startsWith("allopro.v")) setVersion((v) => v + 1);
+      if (evenement.key?.startsWith("221pro.v")) setVersion((v) => v + 1);
     }
     window.addEventListener("storage", surChangement);
     return () => window.removeEventListener("storage", surChangement);

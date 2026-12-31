@@ -6,7 +6,7 @@ import { getComptesDemo } from "@/lib/api";
 
 export const metadata: Metadata = {
   title: "Connexion",
-  description: "Connectez-vous à AllôPro pour suivre vos demandes et vos missions.",
+  description: "Connectez-vous à 221Pro pour suivre vos demandes et vos missions.",
   alternates: { canonical: "/connexion" },
 };
 

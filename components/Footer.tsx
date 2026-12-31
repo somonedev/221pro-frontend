@@ -1,5 +1,5 @@
 import Link from "next/link";
-import MarqueAlloPro from "@/components/ui/MarqueAlloPro";
+import Marque221Pro from "@/components/ui/Marque221Pro";
 
 const links = [
   { href: "/#comment-ca-marche", label: "Comment ça marche" },
@@ -14,9 +14,9 @@ export default function Footer() {
       <div className="mx-auto grid max-w-7xl gap-10 px-6 py-14 md:grid-cols-3">
         <div>
           <Link href="/" className="flex items-center gap-2.5 text-xl font-extrabold">
-            <MarqueAlloPro />
+            <Marque221Pro />
             <span>
-              Allô<span className="text-sky">Pro</span>
+              221<span className="text-sky">Pro</span>
             </span>
           </Link>
           <p className="mt-4 max-w-xs text-white/60">
@@ -53,7 +53,7 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-white/10 py-6 text-center text-sm text-white/45">
-        © 2026 AllôPro · Tous droits réservés
+        © 2026 221Pro · Tous droits réservés
       </div>
     </footer>
   );

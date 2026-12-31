@@ -40,7 +40,7 @@ export function BoutonPhoto({ moi, taille }: { moi: Utilisateur; taille?: string
 export function InvitationPhoto({ moi }: { moi: Utilisateur }) {
   const ouvrir = useContext(OuvrirContext);
   const [ignoree, setIgnoree] = useState<string | null>(null);
-  const cle = `allopro.photo-ignoree.${moi.id}`;
+  const cle = `221pro.photo-ignoree.${moi.id}`;
 
   useEffect(() => {
     let memo: string | null = null;

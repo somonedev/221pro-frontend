@@ -104,7 +104,7 @@ export default function Hero() {
             variants={item}
             className="mt-4 max-w-xl text-base sm:mt-6 sm:text-lg leading-relaxed text-white/70"
           >
-            AllôPro facilite la mise en relation et le suivi de vos prestations :
+            221Pro facilite la mise en relation et le suivi de vos prestations :
             plomberie, électricité, climatisation et réparation d&apos;appareils.
             Une demande claire, un suivi à chaque étape, un avis vérifié à la fin.
           </motion.p>

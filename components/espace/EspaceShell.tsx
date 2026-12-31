@@ -8,7 +8,7 @@ import { useAuth } from "@/components/AuthProvider";
 import { BoutonPhoto, PhotoProfilProvider } from "@/components/profil/PhotoProfil";
 import { reinitialiserDonneesDemo } from "@/lib/api";
 import { LIBELLES_ROLE, type Role } from "@/lib/types";
-import MarqueAlloPro from "@/components/ui/MarqueAlloPro";
+import Marque221Pro from "@/components/ui/Marque221Pro";
 
 const LIENS: Record<Role, { href: string; libelle: string; icone: typeof ClipboardList }[]> = {
   client: [
@@ -86,9 +86,9 @@ export default function EspaceShell({ children }: { children: React.ReactNode })
       <header className="sticky top-0 z-30 border-b border-line bg-white/95 shadow-sm backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-3">
           <Link href="/" className="flex items-center gap-2.5 text-lg font-extrabold text-navy">
-            <MarqueAlloPro />
+            <Marque221Pro />
             <span>
-              Allô<span className="text-ocean">Pro</span>
+              221<span className="text-ocean">Pro</span>
             </span>
           </Link>
           {utilisateur && (

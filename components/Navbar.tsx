@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Menu, X } from "lucide-react";
 import { useAuth } from "@/components/AuthProvider";
-import MarqueAlloPro from "@/components/ui/MarqueAlloPro";
+import Marque221Pro from "@/components/ui/Marque221Pro";
 
 const links = [
   { href: "#comment-ca-marche", label: "Comment ça marche" },
@@ -40,9 +40,9 @@ export default function Navbar() {
           href="/"
           className="flex items-center gap-2.5 text-xl font-extrabold text-white"
         >
-          <MarqueAlloPro />
+          <Marque221Pro />
           <span>
-            Allô<span className="text-sky">Pro</span>
+            221<span className="text-sky">Pro</span>
           </span>
         </Link>
 

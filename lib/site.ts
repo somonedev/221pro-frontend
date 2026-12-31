@@ -6,9 +6,9 @@ const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 export const URL_SITE =
   process.env.NEXT_PUBLIC_SITE_URL || (vercel ? `https://${vercel}` : "http://localhost:3000");
 
-export const NOM_SITE = "AllôPro";
+export const NOM_SITE = "221Pro";
 
-export const TITRE_ACCUEIL = "AllôPro · Plombier, électricien et frigoriste à Dakar";
+export const TITRE_ACCUEIL = "221Pro · Plombier, électricien et frigoriste à Dakar";
 
 export const DESCRIPTION_SITE =
   "Trouvez à Dakar un plombier, un électricien, un frigoriste ou un réparateur au profil vérifié, puis suivez votre demande en temps réel.";
