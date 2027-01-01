@@ -67,8 +67,8 @@ Sur la page **Connexion**, un clic sur un compte de démonstration suffit, sans 
 Prérequis : Node.js 20.9 ou supérieur.
 
 ```bash
-git clone https://github.com/somonedev/allopro-frontend.git
-cd allopro-frontend
+git clone https://github.com/somonedev/221pro-frontend.git
+cd 221pro-frontend
 npm install
 npm run dev
 ```
